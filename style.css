@@ -177,3 +177,29 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opa
 .nav a[aria-current="page"]{color:var(--white)}
 footer a{text-decoration:none}
 footer a:hover{color:var(--blue-2)}
+
+/* Node map (SA hub) */
+.hero-inner{position:relative}
+.node-map{position:absolute;right:-2%;top:50%;transform:translateY(-50%);width:min(560px,48%);pointer-events:auto;z-index:1}
+.node-map svg{width:100%;height:auto;overflow:visible}
+.node-map .node rect{fill:rgba(10,17,32,.85);stroke:rgba(90,162,255,.45);stroke-width:1.2;transition:stroke .25s,fill .25s}
+.node-map a:hover .node rect{stroke:#5aa2ff;fill:rgba(20,38,70,.9)}
+.node-map .node text{fill:#f4f7ff;font:600 15px var(--sans)}
+.node-map .node text.sub{fill:var(--mute);font:400 12px var(--sans)}
+.node-map .node .dot{fill:var(--blue-2)}
+.node-map .node rect:not(.dot){}
+.node-map .hub rect{fill:#0a1528;stroke:#2d7bff;stroke-width:1.6;filter:drop-shadow(0 0 14px rgba(45,123,255,.55))}
+.node-map .hub text{fill:#fff;font:600 28px var(--display);letter-spacing:.02em}
+.node-map .p{stroke-dasharray:22 420;stroke-dashoffset:440;animation:sig 3.6s linear infinite;filter:drop-shadow(0 0 6px #2d7bff)}
+.node-map .p2{animation-delay:.9s}.node-map .p3{animation-delay:1.8s}.node-map .p4{animation-delay:2.7s}
+@keyframes sig{to{stroke-dashoffset:-440}}
+@media (max-width:920px){.node-map{position:relative;right:auto;top:auto;transform:none;width:100%;margin-top:2.4rem}}
+
+/* Activities list */
+.act-list{border-top:1px solid var(--line)}
+.act{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem .4rem;border-bottom:1px solid var(--line);text-decoration:none;color:var(--white);font-family:var(--display);font-size:clamp(1.4rem,3vw,2.2rem);font-weight:500;letter-spacing:-.02em;transition:padding .35s,color .25s,background .35s}
+.act:hover{padding-left:1.2rem;color:var(--blue-2);background:linear-gradient(90deg,rgba(45,123,255,.08),transparent)}
+.act-when{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;color:var(--mute);white-space:nowrap}
+@media (max-width:720px){.act-when{font-size:.7rem}}
+
+@media (min-width:921px){.hero-inner > *:not(.node-map){max-width:min(640px,52%)}}
