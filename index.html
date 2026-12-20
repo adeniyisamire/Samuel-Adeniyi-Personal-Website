@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 20h8l4-8 4 16 4-8h12' fill='none' stroke='%232d7bff' stroke-width='3'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="style.css" />
 </head>
@@ -40,8 +40,8 @@
   <canvas id="circuit" aria-hidden="true"></canvas>
   <div class="wrap hero-inner">
     <span class="status"><i></i> Skyline HS · class of 2028 · Sammamish, WA</span>
-    <h1 class="hero-name"><span class="l-wrap">Samuel</span><br /><span class="blue">Adeniyi</span></h1>
-    <p class="hero-sub">I build electronics that keep working for the people who depend on them.</p>
+    <h1 class="hero-name"><span>Samuel</span><br /><span class="blue">Adeniyi</span></h1>
+    <p class="hero-sub">I build electronics that keep working for the people who depend on them. Robotics, solar, research, and the community around them.</p>
     <div class="cta">
       <a class="pill" href="#activities">Explore ↓</a>
       <a class="ghost" href="#contact">Get in touch</a>
@@ -107,7 +107,7 @@
 <section class="block contact" id="contact">
   <div class="wrap rv">
     <p class="mono">Contact</p>
-    <p class="contact-big" style="margin:1rem 0 1.8rem">Let’s <span class="serif-i">talk.</span></p>
+    <p class="contact-big" style="margin:1rem 0 1.8rem">Get in <span class="serif-i">touch.</span></p>
     <a class="mail" href="mailto:adeniyisamire@gmail.com">adeniyisamire@gmail.com</a>
     <div class="cta">
       <a class="pill" href="mailto:adeniyisamire@gmail.com">Send an email ↗</a>
@@ -273,7 +273,7 @@
     const dt = Math.min(64, t - (last || t)) / 16.7; last = t;
     ctx.clearRect(0, 0, W, H);
     // static traces
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(90,162,255,0.24)';
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(120,160,230,0.12)';
     ctx.lineJoin = 'round';
     traces.forEach(pts => drawPath(pts, 0, 1));
     // nodes
@@ -284,13 +284,13 @@
     });
     // pulses: bright blue, a few white-hot
     pulses.forEach(p => {
-      p.t += p.v * 0.01 * dt;
+      p.t += p.v * 0.0035 * dt;
       const head = p.t % 1;
       const tail = head - p.len;
       const pts = traces[p.tr];
       ctx.lineWidth = p.hot ? 2 : 1.6;
-      ctx.strokeStyle = p.hot ? '#ffffff' : '#2d7bff';
-      ctx.shadowColor = '#2d7bff'; ctx.shadowBlur = 14;
+      ctx.strokeStyle = p.hot ? 'rgba(255,255,255,.7)' : '#5b8def';
+      ctx.shadowColor = '#5b8def'; ctx.shadowBlur = 6;
       if (tail >= 0) drawPath(pts, tail, head);
       else { drawPath(pts, 0, head); drawPath(pts, tail + 1, 1); }
       ctx.shadowBlur = 0;
