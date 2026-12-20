@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -20,6 +21,7 @@
       Samuel Adeniyi
     </a>
     <div class="links" id="links">
+      <a href="../activities/index.html" aria-current="page">Activities</a>
       <a href="../index.html#achievements">Awards</a>
       <a href="../index.html#research">Research</a>
       <a href="../index.html#robotics">Robotics</a>
@@ -38,17 +40,17 @@
   <div class="wrap rv">
     <a class="ghost" href="../index.html" style="margin-bottom:2rem">← Back to home</a>
     <p class="mono" style="margin-top:2rem">Activities</p>
-    <h1 style="font-family:var(--display);font-weight:600;font-size:clamp(2.8rem,7vw,5.6rem);line-height:.95;letter-spacing:-.04em;margin:.8rem 0 1rem">Six areas of work, <span style="color:var(--blue-2)">one timeline.</span></h1>
-    <p class="muted" style="font-size:1.1rem;max-width:44rem;margin:0">Each area has its own page with the details.</p>
+    <h1 style="font-family:var(--display);font-weight:600;font-size:clamp(2.8rem,7vw,5.6rem);line-height:.95;letter-spacing:-.04em;margin:.8rem 0 1rem">Six areas of work, <span style="color:var(--blue-2)">one record.</span></h1>
+    <p class="muted" style="font-size:1.1rem;max-width:44rem;margin:0">Pick an area to see the full details, dates and what I did.</p>
   </div>
 </header>
 <section class="block" style="padding-top:1rem"><div class="wrap"><div class="grid g3">
-<a class="card rv" href="engineering.html" style="text-decoration:none"><span class="k">2024 — Present</span><h3>Robotics &amp; teaching</h3><div class="src"><span>Open</span><span>→</span></div></a>
-<a class="card rv" href="solar.html" style="text-decoration:none"><span class="k">2024 — Present</span><h3>Solar power in Nigeria</h3><div class="src"><span>Open</span><span>→</span></div></a>
-<a class="card rv" href="leadership.html" style="text-decoration:none"><span class="k">2025 — Present</span><h3>Student leadership</h3><div class="src"><span>Open</span><span>→</span></div></a>
-<a class="card rv" href="community.html" style="text-decoration:none"><span class="k">2024 — Present</span><h3>Community &amp; service</h3><div class="src"><span>Open</span><span>→</span></div></a>
-<a class="card rv" href="research.html" style="text-decoration:none"><span class="k">2025 — Present</span><h3>Research &amp; technical projects</h3><div class="src"><span>Open</span><span>→</span></div></a>
-<a class="card rv" href="recognition.html" style="text-decoration:none"><span class="k">2024 — Present</span><h3>Awards &amp; interests</h3><div class="src"><span>Open</span><span>→</span></div></a>
+<a class="hub-card rv" href="engineering.html"><span class="k">01</span><h3>Robotics &amp; teaching</h3><p>Electrical lead on FRC 2976, founder of Engineering Explorers.</p><div class="big">40+<em> </em></div><span class="mono">students taught electronics</span></a>
+<a class="hub-card rv" href="solar.html"><span class="k">02</span><h3>Solar power in Nigeria</h3><p>Designed and installed small solar systems for households and a community center.</p><div class="big">100+<em> </em></div><span class="mono">people reached</span></a>
+<a class="hub-card rv" href="leadership.html"><span class="k">03</span><h3>Student leadership</h3><p>ASB Vice President, Director of Communications, and the Power Bank Initiative.</p><div class="big">2,000<em> </em></div><span class="mono">students served by the Power Bank program</span></a>
+<a class="hub-card rv" href="community.html"><span class="k">04</span><h3>Community &amp; service</h3><p>Youth advisory board, a sports camp, and a church media team.</p><div class="big">200+<em> </em></div><span class="mono">kids recruited for the Issy Kids Triathlon</span></a>
+<a class="hub-card rv" href="research.html"><span class="k">05</span><h3>Research &amp; technical projects</h3><p>AERIS, ACEN and MIT coursework on circuits and communication.</p><div class="big">418<em> </em></div><span class="mono">students and staff in the ACEN survey</span></a>
+<a class="hub-card rv" href="recognition.html"><span class="k">06</span><h3>Awards &amp; interests</h3><p>Leadership awards, the OSHA 10 credential, music and sport.</p><div class="big">2026<em> </em></div><span class="mono">Issaquah School District Leadership Award</span></a>
 </div></div></section>
 </main>
 
@@ -69,6 +71,7 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
     items.forEach(el => io.observe(el));
   } else items.forEach(el => el.classList.add('in'));
+  setTimeout(() => document.querySelectorAll('.rv,.tl').forEach(el => el.classList.add('in')), 4000);
   const prog = document.getElementById('progress');
   addEventListener('scroll', () => { const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; }, { passive: true });
 })();

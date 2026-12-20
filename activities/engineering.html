@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
@@ -20,6 +21,7 @@
       Samuel Adeniyi
     </a>
     <div class="links" id="links">
+      <a href="../activities/index.html">Activities</a>
       <a href="../index.html#achievements">Awards</a>
       <a href="../index.html#research">Research</a>
       <a href="../index.html#robotics">Robotics</a>
@@ -66,6 +68,7 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
     items.forEach(el => io.observe(el));
   } else items.forEach(el => el.classList.add('in'));
+  setTimeout(() => document.querySelectorAll('.rv,.tl').forEach(el => el.classList.add('in')), 4000);
   const prog = document.getElementById('progress');
   addEventListener('scroll', () => { const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; }, { passive: true });
 })();

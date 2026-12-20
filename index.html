@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -23,6 +24,7 @@
       Samuel Adeniyi
     </a>
     <div class="links" id="links">
+      <a href="activities/index.html">Activities</a>
       <a href="#achievements">Awards</a>
       <a href="#research">Research</a>
       <a href="#robotics">Robotics</a>
@@ -284,7 +286,8 @@
   });
   links.forEach(a => a.addEventListener('click', () => { lk.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
 
-  // Reveal on scroll
+  // Reveal on scroll (fallback: never leave content hidden)
+  setTimeout(() => document.querySelectorAll('.rv,.tl').forEach(el => el.classList.add('in')), 4000);
   const rv = document.querySelectorAll('.rv, .tl');
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
