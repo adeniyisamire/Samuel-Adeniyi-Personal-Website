@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solus, Samuel Adeniyi</title>
+<meta name="description" content="Solus finds private details you didn’t know you filmed, like a code reflected in your glasses, and edits them out on your own laptop.">
+<meta property="og:title" content="Solus, Samuel Adeniyi"><meta property="og:description" content="Solus finds private details you didn’t know you filmed, like a code reflected in your glasses, and edits them out on your own laptop.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%231c3fd7'/%3E%3Cpath d='M5 21h7l4-9 5 17 4-8h10' fill='none' stroke='%23e8b84a' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('look')||'dark'}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h8l4-8 4 16 4-8h12" fill="none" stroke="var(--wire)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36" cy="20" r="2.6" fill="currentColor"/></svg>Samuel Adeniyi</a><nav aria-label="Main"><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#awards">Awards</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="resume.html">Resume</a></nav><a class="gh" href="https://github.com/adeniyisamire" aria-label="My GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><button class="mode" type="button" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></header>
+<main id="main">
+<section class="lead"><div class="wrap"><h1>Solus</h1>
+  <p class="say">The screen was off camera. The code was in the shot, reflected in my glasses.</p>
+  <dl class="facts"><div><dt>For</dt><dd>Presidential SI Challenge, high school</dd></div><div><dt>My part</dt><dd>Filming the tests, ideas, review and schedule</dd></div><div><dt>Built by</dt><dd>My teammate Ethan, who designed and engineered it</dd></div></dl>
+</div></section>
+
+<section><div class="wrap"><h2>One frame, three versions</h2>
+  <p>Solus is a video filter that runs on your own laptop. It looks for private details you didn’t know you recorded and edits out those pixels before you share the file. This is my lens at three seconds, flipped so you can read it.</p>
+  <div class="lens" style="margin-top:28px"><img id="lens" src="img/solus-lens-raw.webp" width="826" height="482" alt="Close-up of a glasses lens with the green number 7942 reflected in it"></div>
+  <div class="pick" role="group" aria-label="Version of the frame"><button type="button" data-lens="raw" aria-pressed="true">Original</button><button type="button" data-lens="first" aria-pressed="false">First edit</button><button type="button" data-lens="revised" aria-pressed="false">Revised edit</button></div>
+  <p class="under" id="lens-say" aria-live="polite">Original recording. The code reads 7942.</p>
+</div></section>
+
+<section><div class="wrap"><h2>The test that fooled us</h2>
+  <p>We asked an AI model to read the code in the edited video. Checking eight frames, it found nothing. Then we checked all of them. Try both.</p>
+  <div class="frames" id="frames" role="img" aria-label="145 video frames. Digits survived the first edit in frames 66, 67 and 72, and none of the eight sampled frames caught them."></div>
+  <div class="pick"><button type="button" id="check8">Check 8 frames</button><button type="button" id="checkall">Check every frame</button></div>
+  <p class="under" id="frames-say" aria-live="polite">Each square is one frame of the edited clip.</p>
+  <p>In the original two clips, the model found digits in all 369 frames. After the revised edit it found none, three tries in a row.</p>
+</div></section>
+
+<section id="film"><div class="wrap"><h2>The film</h2>
+  <p>Four minutes, with captions. It also covers LipShield, a companion tool that tests how to hide what your lips say while you’re on mute.</p>
+  <video class="film" style="margin-top:28px" controls preload="none" playsinline poster="img/solus-film.webp" src="video/solus-film.mp4" aria-label="Solus film, about four minutes, captioned"></video>
+</div></section>
+
+<section><div class="wrap"><h2>How it works</h2>
+  <div class="two" style="margin-top:30px"><figure class="photo"><img src="img/solus-mask.webp" width="1200" height="654" alt="Glasses with an orange outline around the area Solus marked as a leak" loading="lazy"><figcaption>The outline is what Solus marked as a leak.</figcaption></figure>
+  <ol class="steps"><li><b>Look</b><span>A neural network studies five frames at once, so it can use how a reflection moves as well as how bright it is.</span></li><li><b>Mark</b><span>It labels each pixel as background, reflection or moving text.</span></li><li><b>Edit</b><span>Solus fills in reflections and blurs passing text, then saves a new file for you to compare.</span></li></ol></div>
+</div></section>
+
+<section><div class="wrap"><h2>What it can’t do yet</h2>
+  <div class="lanes">
+    <div><b>Prove it works for others</b><span>We tuned the revised edit on two clips of one person.</span><span>Next: 20 clips with new people, rooms and devices.</span></div>
+    <div><b>Leave clean video alone</b><span>On one clip with no code in it, the revised edit still marked 14% of the picture, even my sweater.</span><span>Next: fewer false alarms.</span></div>
+    <div><b>Fix it in the app</b><span>The revised edit is still a test script. The app has the first one.</span><span>Next: put the new edit and the every-frame check in the app.</span></div>
+  </div>
+  <p class="mute small" style="margin-top:18px">Ethan built Solus with coding help from Codex and Antigravity. Claude, an AI assistant, found the leak on frame 72 and wrote its fix. All codes were made up for the tests.</p>
+</div></section>
+
+<section><div class="wrap"><div class="two"><div><h2>Where it started</h2></div><div>
+  <p>The first Solus was a web app I made for spotting fakes. It checks photos, files and security logs separately, on your own device, and never blends them into one trust score. We changed direction when we saw that AI could read secrets people didn’t know they had filmed.</p>
+  <a href="https://adeniyisamire.github.io/Solus/"><img class="shot" style="margin-top:24px" src="img/solus.webp" width="1440" height="900" alt="Home page of the first Solus web app: Evidence, not assurances" loading="lazy"></a>
+  <p class="mute small" style="margin-top:12px">Still online as a public beta. Built with AI coding tools under my direction, and not validated.</p>
+  <p class="go"><a href="https://adeniyisamire.github.io/Solus/">Open the first Solus</a><a href="https://github.com/adeniyisamire/Solus">Its code</a></p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Samuel Adeniyi</span><span><a href="mailto:adeniyisamire@gmail.com">adeniyisamire@gmail.com</a> &nbsp; <a href="https://www.instagram.com/realsamueladeniyi/">Instagram</a> &nbsp; <a href="https://github.com/adeniyisamire">GitHub</a></span></div></footer>
+<script src="js/theme.js"></script>
+<script src="js/solus.js"></script>
+</body>
+</html>

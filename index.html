@@ -1,314 +1,94 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="dark">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Samuel Adeniyi</title>
-<meta name="description" content="Samuel Adeniyi: Skyline High School student who leads electronics on FRC Team 2976, runs a solar project in Nigeria, and serves in ASB. Awards, research and contact." />
-<meta property="og:title" content="Samuel Adeniyi" />
-<meta property="og:description" content="I build electronics that keep working for the people who depend on them." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 20h8l4-8 4 16 4-8h12' fill='none' stroke='%232d7bff' stroke-width='3'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css" />
+<meta name="claude:search" content="Samuel Adeniyi’s personal website and engineering portfolio. A near-black and blue page with a light and dark button, glowing circuit lines and a chip marked SA wired to his projects, followed by projects (AERIS, solar in Nigeria, ACEN, Solus, Sunledger, the game Sunshard Horizon), awards, about, contact and a resume page. Project pages hold 3D models you can turn, a wind tunnel, wiring and photos.">
+<meta name="description" content="Samuel Adeniyi, Skyline High School. Electronics, solar power in Nigeria, and engineering projects: AERIS, ACEN, Solus and Sunledger.">
+<meta property="og:title" content="Samuel Adeniyi"><meta property="og:description" content="Samuel Adeniyi, Skyline High School. Electronics, solar power in Nigeria, and engineering projects: AERIS, ACEN, Solus and Sunledger.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%231c3fd7'/%3E%3Cpath d='M5 21h7l4-9 5 17 4-8h10' fill='none' stroke='%23e8b84a' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('look')||'dark'}catch{}</script>
 </head>
 <body>
-<div class="progress" id="progress"></div>
-
-<nav class="nav" id="nav">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Samuel Adeniyi home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h8l4-8 4 16 4-8h12" fill="none" stroke="#2d7bff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36" cy="20" r="2.6" fill="#f4f7ff"/></svg>
-      Samuel Adeniyi
-    </a>
-    <div class="links" id="links">
-      <a href="#activities">Activities</a>
-      <a href="#awards">Awards</a>
-      <a href="#research">Research</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <div style="display:flex;gap:.6rem;align-items:center">
-      <a class="pill" href="mailto:adeniyisamire@gmail.com">Email me ↗</a>
-      <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h8l4-8 4 16 4-8h12" fill="none" stroke="var(--wire)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36" cy="20" r="2.6" fill="currentColor"/></svg>Samuel Adeniyi</a><nav aria-label="Main"><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#about">About</a><a href="#contact">Contact</a><a href="resume.html">Resume</a></nav><a class="gh" href="https://github.com/adeniyisamire" aria-label="My GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><button class="mode" type="button" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></header>
+<main id="main">
+<section class="hero"><canvas id="circuit" aria-hidden="true"></canvas><div class="wrap">
+  <div>
+    <p class="status">Skyline High School, class of 2028</p>
+    <h1>Samuel <em>Adeniyi</em></h1>
+    <p class="say">I build electronics that keep working for the people who depend on them.</p>
+    <p class="go"><a href="#projects">See my projects</a><a href="https://github.com/adeniyisamire">GitHub</a><a href="resume.html">Resume</a><a href="mailto:adeniyisamire@gmail.com">Email me</a></p>
   </div>
-</nav>
+  <svg class="map" viewBox="0 40 520 342" role="group" aria-label="Six projects wired to a chip marked SA"><g><path class="w" d="M178 99H240V175"/><path class="p" d="M178 99H240V175"/><a class="n" href="aeris.html"><rect x="2" y="68" width="176" height="62" rx="10"/><rect class="dot" x="16" y="88" width="11" height="11" rx="3" style="fill:var(--blue);stroke:none"/><text x="37" y="98">AERIS</text><text class="s" x="37" y="116">Wind a plane can ride</text></a></g><g><path class="w" d="M342 99H280V175"/><path class="p" d="M342 99H280V175"/><a class="n" href="activities/solar.html"><rect x="342" y="68" width="176" height="62" rx="10"/><rect class="dot" x="356" y="88" width="11" height="11" rx="3" style="fill:var(--blue);stroke:none"/><text x="377" y="98">Solar, Ile-Ife</text><text class="s" x="377" y="116">100+ people reached</text></a></g><g><path class="w" d="M178 211H214"/><path class="p" d="M178 211H214"/><a class="n" href="acen.html"><rect x="2" y="180" width="176" height="62" rx="10"/><rect class="dot" x="16" y="200" width="11" height="11" rx="3" style="fill:var(--blue);stroke:none"/><text x="37" y="210">ACEN</text><text class="s" x="37" y="228">Energy forecasting</text></a></g><g><path class="w" d="M342 211H306"/><path class="p" d="M342 211H306"/><a class="n" href="solus.html"><rect x="342" y="180" width="176" height="62" rx="10"/><rect class="dot" x="356" y="200" width="11" height="11" rx="3" style="fill:var(--blue);stroke:none"/><text x="377" y="210">Solus</text><text class="s" x="377" y="228">Private video</text></a></g><g><path class="w" d="M178 323H240V245"/><path class="p" d="M178 323H240V245"/><a class="n" href="sunledger.html"><rect x="2" y="292" width="176" height="62" rx="10"/><rect class="dot" x="16" y="312" width="11" height="11" rx="3" style="fill:var(--blue);stroke:none"/><text x="37" y="322">Sunledger</text><text class="s" x="37" y="340">NASA sunlight data</text></a></g><g><path class="w" d="M342 323H280V245"/><path class="p" d="M342 323H280V245"/><a class="n" href="horizon.html"><rect x="342" y="292" width="176" height="62" rx="10"/><rect class="dot" x="356" y="312" width="11" height="11" rx="3" style="fill:var(--blue);stroke:none"/><text x="377" y="322">Horizon</text><text class="s" x="377" y="340">A 3D plane game</text></a></g><g class="hub"><rect x="212" y="173" width="96" height="76" rx="14"/><text x="260" y="222" text-anchor="middle">SA</text></g></svg>
+</div></section>
 
-<header class="hero" id="top">
-  <canvas id="circuit" aria-hidden="true"></canvas>
-  <div class="wrap hero-inner">
-    <span class="status"><i></i> Skyline HS · class of 2028 · Sammamish, WA</span>
-    <h1 class="hero-name"><span>Samuel</span><br /><span class="blue">Adeniyi</span></h1>
-    <p class="hero-sub">I build electronics that keep working for the people who depend on them. Robotics, solar, research, and the community around them.</p>
-    <div class="cta">
-      <a class="pill" href="#activities">Explore ↓</a>
-      <a class="ghost" href="#contact">Get in touch</a>
-    </div>
-    <div class="node-map" aria-label="Projects connected to SA">
-      <svg viewBox="0 0 520 420" role="img" aria-label="SA connected to four projects">
-        <g class="wires" fill="none" stroke="rgba(90,162,255,.35)" stroke-width="1.5">
-          <path d="M180 99 H250 V175"/><path d="M340 99 H270 V175"/>
-          <path d="M180 329 H250 V245"/><path d="M340 329 H270 V245"/>
-        </g>
-        <g class="pulses" fill="none" stroke="#5aa2ff" stroke-width="2.4" stroke-linecap="round">
-          <path class="p p1" d="M180 99 H250 V175"/><path class="p p2" d="M340 99 H270 V175"/>
-          <path class="p p3" d="M180 329 H250 V245"/><path class="p p4" d="M340 329 H270 V245"/>
-        </g>
-        <a href="activities/solar.html"><g class="node"><rect x="20" y="70" width="160" height="58" rx="10"/><rect x="34" y="88" width="12" height="12" rx="3" class="dot"/><text x="54" y="97">Solar, Ile-Ife</text><text x="54" y="115" class="sub">100+ people reached</text></g></a>
-        <a href="activities/leadership.html"><g class="node"><rect x="340" y="70" width="160" height="58" rx="10"/><rect x="354" y="88" width="12" height="12" rx="3"/><text x="374" y="97">Power banks</text><text x="374" y="115" class="sub">~2,000 students</text></g></a>
-        <a href="activities/engineering.html"><g class="node"><rect x="20" y="300" width="160" height="58" rx="10"/><rect x="34" y="318" width="12" height="12" rx="3"/><text x="54" y="327">Spartabots</text><text x="54" y="345" class="sub">FRC 2976 electrical</text></g></a>
-        <a href="activities/engineering.html"><g class="node"><rect x="340" y="300" width="160" height="58" rx="10"/><rect x="354" y="318" width="12" height="12" rx="3"/><text x="374" y="327">Explorers camp</text><text x="374" y="345" class="sub">6th–8th graders</text></g></a>
-        <g class="hub"><rect x="215" y="175" width="90" height="70" rx="14"/><text x="260" y="218" text-anchor="middle">SA</text></g>
-      </svg>
-    </div>
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <article class="job"><div><h3><a href="aeris.html">AERIS</a></h3><p>Finding wind that a small plane can ride to burn less fuel. I build the hardware that tests how it decides.</p><p class="state">Being built for the Conrad Challenge</p><p class="links"><a href="aeris.html">See AERIS in 3D</a></p></div>
+    <div class="v3" data-3d="board" data-label="3D model of the AERIS circuit board. Use the arrow keys to turn it."><svg class="pcb" data-board="hero" role="img" aria-label="The AERIS circuit board assembling itself, drawn from its design file"></svg></div></article>
+  <article class="job"><div><h3><a href="activities/solar.html">Solar power in Nigeria</a></h3><p>Small solar systems for homes and a community center in Ile-Ife, where many families rely on candles and generators. I raise the money and go back each summer to look after them.</p><p class="state">Running since 2024</p><p class="links"><a href="activities/solar.html">Read the story</a></p></div>
+    <div class="trio"><div><b>100+</b><span>people reached</span></div><div><b>$1,000</b><span>raised each year, roughly</span></div><div><b>1</b><span>neighboring school that copied the idea</span></div></div></article>
+  <article class="job"><div><h3><a href="acen.html">ACEN</a></h3><p>A small controller that predicts how much electricity a school is about to use, then keeps the expensive monthly peak down.</p><p class="state">Designed and simulated for Samsung Solve for Tomorrow</p><p class="links"><a href="acen.html">See ACEN in 3D</a><a href="https://github.com/adeniyisamire/ACEN">Code</a></p></div>
+    <img class="cad" src="img/acen-node.webp" width="450" height="460" alt="Model of the ACEN classroom unit: a green box with a tilted solar panel and small model buildings on top" loading="lazy"></article>
+  <article class="job"><div><h3><a href="solus.html">Solus</a></h3><p>Finds secrets you didn’t know you filmed, like a code reflected in your glasses, and edits them out before you share the video.</p><p class="state">Made with my teammate Ethan for the Presidential SI Challenge</p><p class="links"><a href="solus.html">See how it works</a><a href="solus.html#film">Watch the film</a></p></div>
+    <a href="solus.html"><img class="shot" src="img/solus-film.webp" width="1242" height="776" alt="Samuel in a dark room with the number 7942 reflected in his glasses" loading="lazy"></a></article>
+  <article class="job"><div><h3><a href="sunledger.html">Sunledger</a></h3><p>Search a city, see its lights from space, and find out what solar panels could make there. Built on 25 years of NASA sunlight records and checked against a US government calculator.</p><p class="state">Live, with more than 11,000 cities</p><p class="links"><a href="https://adeniyisamire.github.io/sunledger/">Open Sunledger</a><a href="sunledger.html">How it works</a><a href="https://github.com/adeniyisamire/sunledger">Code</a></p></div>
+    <a href="sunledger.html"><img class="shot" src="img/sunledger.webp" width="1440" height="860" alt="Sunledger showing Seattle’s lights at night beside its solar figures" loading="lazy"></a></article>
+  <article class="job"><div><h3><a href="solar-grids.html">How much solar can a grid take?</a></h3><p>My research paper. In many countries, homes connect their panels to just one of the grid’s three live wires. I looked at what that does to the amount of solar a neighborhood can hold.</p><p class="state">Paper written, not peer reviewed yet</p><p class="links"><a href="solar-grids.html">Try the result</a><a href="papers/Adeniyi-single-phase-solar.pdf">Read the paper</a><a href="https://github.com/adeniyisamire/Research---pv-singlephase-voltvar-hosting">Code</a></p></div>
+    <div class="trio small"><div><b>6</b><span>benchmark grids, a full year each</span></div><div><b>40–65%</b><span>less solar fits on one wire*</span></div><div><b>29–48%</b><span>more with smart inverters</span></div><p class="mute small" style="grid-column:1/-1">*Depends on a cable property I couldn’t verify. The range could be 17–73%.</p></div></article>
+  <article class="job"><div><h3><a href="horizon.html">Sunshard Horizon</a></h3><p>A free 3D plane game for phones and computers. Fly through 14 worlds, blast what’s in your way, and don’t let the sun set.</p><p class="state">Playable now, no sign-up</p><p class="links"><a href="https://adeniyisamire.github.io/horizon/">Play the game</a><a href="horizon.html">More pictures</a><a href="https://github.com/adeniyisamire/horizon">Code</a></p></div>
+    <a href="https://adeniyisamire.github.io/horizon/"><img class="shot" src="img/horizon.webp" width="1200" height="630" alt="Sunshard Horizon: a red plane flying low over water toward the sun" loading="lazy"></a></article>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <h2>Outside the workshop</h2>
+  <div class="cards">
+    <a href="activities/engineering.html"><img src="img/spartabots.webp" width="1400" height="1050" alt="The Spartabots team with the 2025 FIRST Impact Award banner" loading="lazy"><strong>Robotics and teaching</strong><span>Electrical lead for Spartabots, FIRST Team 2976. Founder of Engineering Explorers, which has taught 300+ middle schoolers.</span></a>
+    <a href="activities/leadership.html"><img src="img/asb-assembly.webp" width="1400" height="788" alt="Samuel speaking into a microphone in front of the student section" loading="lazy"><strong>Student leadership</strong><span>ASB Vice President. Took a power bank library from idea to launch for about 2,000 students.</span></a>
+    <a href="activities/community.html"><img src="img/church-media.webp" width="1000" height="1100" alt="Samuel at the church media desk with headphones on" loading="lazy"><strong>Community and service</strong><span>Church media lead, Issaquah Youth Advisory Board and Pine Lake Sports Camp.</span></a>
+    <a href="activities/research.html"><img src="img/aeris-team.webp" width="1400" height="989" alt="The three AERIS teammates beside a whiteboard covered in equations" loading="lazy"><strong>Research and coursework</strong><span>Solar power on local grids, MIT Beaver Works, and a storm plan the Governor’s office answered.</span></a>
   </div>
-</header>
+</div></section>
 
-<section class="block" id="activities">
-  <div class="wrap">
-    <p class="mono">Activities</p>
-    <div class="act-list" style="margin-top:1.4rem">
-      <a class="act rv" href="activities/engineering.html"><span class="act-name">Robotics &amp; teaching</span><span class="act-when">2024 — Present</span></a>
-      <a class="act rv" href="activities/solar.html"><span class="act-name">Solar power in Nigeria</span><span class="act-when">2024 — Present</span></a>
-      <a class="act rv" href="activities/leadership.html"><span class="act-name">Student leadership</span><span class="act-when">2025 — Present</span></a>
-      <a class="act rv" href="activities/community.html"><span class="act-name">Community &amp; service</span><span class="act-when">2024 — Present</span></a>
-      <a class="act rv" href="activities/research.html"><span class="act-name">Research &amp; technical projects</span><span class="act-when">2025 — Present</span></a>
-      <a class="act rv" href="activities/recognition.html"><span class="act-name">Awards &amp; interests</span><span class="act-when">2024 — Present</span></a>
-    </div>
-  </div>
-</section>
+<section id="awards"><div class="wrap">
+  <h2>Awards</h2>
+  <table class="aw"><tbody>
+    <tr><td class="yr">2026</td><th scope="row">Issaquah School District Leadership Award</th><td>One of 15 recipients among roughly 18,780 students</td></tr>
+    <tr><td class="yr">2025 to 2026</td><th scope="row">Skyline Student of the Quarter</th><td>Nominated by my physics teacher</td></tr>
+    <tr><td class="yr">2025</td><th scope="row">FIRST Impact Award, twice</th><td>District and District Championship, with Spartabots. The team qualified for the FIRST Championship</td></tr>
+    <tr><td class="yr">2024</td><th scope="row">Middle School Student of the Year</th><td>Pine Lake Middle School</td></tr>
+    <tr><td class="yr">Four times</td><th scope="row">National Federation of Music Clubs Festival Award</th><td>Piano and choir</td></tr>
+  </tbody></table>
+  <p style="margin-top:20px"><a href="activities/recognition.html">Everything else</a></p>
+</div></section>
 
-<section class="block" id="awards">
-  <div class="wrap">
-    <p class="mono">Awards</p>
-    <div class="act-list" style="margin-top:1.4rem">
-      <div class="row rv"><span class="act-when">Jun 2026</span><span class="row-main"><b>Issaquah School District Leadership Award</b><span class="muted">One of 15 students recognized out of about 18,780</span></span></div>
-      <div class="row rv"><span class="act-when">2025–2026</span><span class="row-main"><b>Skyline Student of the Quarter</b><span class="muted">Nominated by my physics teacher</span></span></div>
-      <div class="row rv"><span class="act-when">2024</span><span class="row-main"><b>Middle School Student of the Year</b><span class="muted">Pine Lake Middle School</span></span></div>
-      <div class="row rv"><span class="act-when">2024–2026</span><span class="row-main"><b>FIRST Robotics World Championship</b><span class="muted">Spartabots, FRC 2976 · District and Regional Impact Awards</span></span></div>
-      <div class="row rv"><span class="act-when">Music</span><span class="row-main"><b>Four-time Music Clubs Festival award</b><span class="muted">Piano and choir</span></span></div>
-    </div>
-  </div>
-</section>
+<section id="about"><div class="wrap">
+  <div class="two"><div><h2>About</h2><img class="face" src="img/samuel.webp" width="900" height="1058" alt="Samuel smiling in front of a fountain" loading="lazy"></div><div>
+    <p>It started with a dead generator. My grandparents live in Ile-Ife, Nigeria, and I wanted to know why the power wasn’t working and how to fix it. With my parents’ support I built a small solar system for their home, then more.</p>
+    <p>Most of what I do since comes back to the same thing: electricity that people can count on, and showing other students how to build it.</p>
+    <table style="margin-top:28px"><tbody>
+      <tr><th scope="row">School</th><td>Skyline High School, IB Diploma candidate</td></tr>
+      <tr><th scope="row">Focus</th><td>Electrical systems and access to reliable electricity</td></tr>
+      <tr><th scope="row">Now building</th><td><a href="aeris.html">The AERIS sensor rig</a></td></tr>
+    </tbody></table></div></div>
+</div></section>
 
-<section class="block" id="research">
-  <div class="wrap">
-    <p class="mono">Research</p>
-    <div class="act-list" style="margin-top:1.4rem">
-      <div class="row rv"><span class="act-when">Sep 2026 —</span><span class="row-main"><b>AERIS · Conrad Challenge</b><span class="muted">Routing flights with jet streams to burn less fuel</span></span></div>
-      <div class="row rv"><span class="act-when">Sep 2026 —</span><span class="row-main"><b>ACEN · Samsung Solve for Tomorrow</b><span class="muted">An on-device energy forecaster for Skyline, backed by a survey of 418 students and staff</span></span></div>
-      <div class="row rv"><span class="act-when">2026</span><span class="row-main"><b>MIT BWSI and MIT OpenCourseWare</b><span class="muted">Digital logic, circuits and digital communication</span></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="block contact" id="contact">
-  <div class="wrap rv">
-    <p class="mono">Contact</p>
-    <p class="contact-big" style="margin:1rem 0 1.8rem">Get in <span class="serif-i">touch.</span></p>
-    <a class="mail" href="mailto:adeniyisamire@gmail.com">adeniyisamire@gmail.com</a>
-    <div class="cta">
-      <a class="pill" href="mailto:adeniyisamire@gmail.com">Send an email ↗</a>
-      <a class="ghost" href="https://www.instagram.com/realsamueladeniyi/" target="_blank" rel="noopener">Instagram ↗</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr"></span> Samuel Adeniyi</span>
-    <span><a href="mailto:adeniyisamire@gmail.com">adeniyisamire@gmail.com</a> · <a href="https://www.instagram.com/realsamueladeniyi/" target="_blank" rel="noopener">Instagram</a></span>
-  </div>
-</footer>
-
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  // Split hero name into letters for the rise-in
-  let i = 0;
-  document.querySelectorAll('[data-split]').forEach(el => {
-    const txt = el.textContent; el.textContent = '';
-    [...txt].forEach(ch => {
-      const s = document.createElement('span');
-      s.className = 'l'; s.style.setProperty('--i', i++); s.textContent = ch;
-      el.appendChild(s);
-    });
-  });
-
-  // Nav: solid after scroll, active section, progress trace
-  const nav = document.getElementById('nav');
-  const prog = document.getElementById('progress');
-  const links = [...document.querySelectorAll('.links a')];
-  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  function onScroll() {
-    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-    nav.classList.toggle('scrolled', y > 40);
-    prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    let cur = null;
-    sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; });
-    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
-  }
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // Mobile menu
-  const menu = document.getElementById('menu'), lk = document.getElementById('links');
-  menu.addEventListener('click', () => {
-    const open = lk.classList.toggle('open');
-    menu.setAttribute('aria-expanded', String(open));
-  });
-  links.forEach(a => a.addEventListener('click', () => { lk.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
-
-  // Reveal on scroll (fallback: never leave content hidden)
-  setTimeout(() => document.querySelectorAll('.rv,.tl').forEach(el => el.classList.add('in')), 4000);
-  const rv = document.querySelectorAll('.rv, .tl');
-  if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.15 });
-    rv.forEach(el => io.observe(el));
-  } else rv.forEach(el => el.classList.add('in'));
-
-  // Count-up numbers
-  const counters = document.querySelectorAll('[data-count]');
-  const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target, target = +el.dataset.count;
-    if (reduce) { el.textContent = target; }
-    else {
-      const t0 = performance.now(), dur = 1600;
-      const step = t => {
-        const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 4);
-        el.textContent = Math.round(target * eased);
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-    cio.unobserve(el);
-  }), { threshold: 0.6 });
-  counters.forEach(c => { c.textContent = '0'; cio.observe(c); });
-
-  // Spotlight + 3D tilt on cards
-  if (!reduce && matchMedia('(hover:hover)').matches) {
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('pointermove', e => {
-        const r = card.getBoundingClientRect();
-        const x = e.clientX - r.left, y = e.clientY - r.top;
-        card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
-        const rx = ((y / r.height) - 0.5) * -5, ry = ((x / r.width) - 0.5) * 6;
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
-      });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
-  }
-
-  // Circuit-trace hero: procedurally routed traces with signal pulses
-  const cv = document.getElementById('circuit');
-  const ctx = cv.getContext('2d');
-  let W = 0, H = 0, dpr = 1, traces = [], pulses = [], nodes = [];
-  const G = 44; // grid pitch in px
-  function rnd(a, b) { return a + Math.random() * (b - a); }
-  function build() {
-    const r = cv.getBoundingClientRect();
-    W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    traces = []; pulses = []; nodes = [];
-    const cols = Math.ceil(W / G), rows = Math.ceil(H / G);
-    const count = Math.round((cols * rows) / 34);
-    for (let k = 0; k < count; k++) {
-      let x = Math.floor(rnd(0, cols)) * G, y = Math.floor(rnd(0, rows)) * G;
-      const pts = [[x, y]];
-      let dir = Math.random() < 0.5 ? 'h' : 'v';
-      const segs = Math.floor(rnd(3, 8));
-      for (let s = 0; s < segs; s++) {
-        const len = Math.floor(rnd(1, 5)) * G * (Math.random() < 0.5 ? 1 : -1);
-        if (dir === 'h') x = Math.max(0, Math.min(W, x + len)); else y = Math.max(0, Math.min(H, y + len));
-        pts.push([x, y]);
-        dir = dir === 'h' ? 'v' : 'h';
-      }
-      traces.push(pts);
-      pts.forEach((p, idx) => { if (idx === 0 || idx === pts.length - 1 || Math.random() < 0.3) nodes.push(p); });
-      // Each trace gets 1–2 pulses at different speeds
-      const n = Math.random() < 0.6 ? 1 : 2;
-      for (let p = 0; p < n; p++) pulses.push({ t: rnd(0, 1), v: rnd(0.035, 0.09) * (Math.random() < 0.5 ? 1 : 0.6), tr: k, len: rnd(0.08, 0.2), hot: Math.random() < 0.25 });
-    }
-    // Pre-compute cumulative lengths
-    traces.forEach(pts => {
-      pts.cum = [0];
-      for (let i = 1; i < pts.length; i++) pts.cum.push(pts.cum[i - 1] + Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]));
-    });
-  }
-  function pointAt(pts, f) {
-    const total = pts.cum[pts.cum.length - 1];
-    const d = ((f % 1) + 1) % 1 * total;
-    for (let i = 1; i < pts.length; i++) {
-      if (d <= pts.cum[i]) {
-        const seg = pts.cum[i] - pts.cum[i - 1];
-        const u = seg ? (d - pts.cum[i - 1]) / seg : 0;
-        return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u];
-      }
-    }
-    return pts[pts.length - 1];
-  }
-  function drawPath(pts, from, to) {
-    // draw a slice of a trace between fractions from..to (0..1, no wrap)
-    const total = pts.cum[pts.cum.length - 1];
-    const a = Math.max(0, from) * total, b = Math.min(1, to) * total;
-    if (b <= a) return;
-    ctx.beginPath();
-    const p0 = pointAt(pts, a / total);
-    ctx.moveTo(p0[0], p0[1]);
-    for (let i = 1; i < pts.length; i++) {
-      if (pts.cum[i] > a && pts.cum[i] < b) ctx.lineTo(pts[i][0], pts[i][1]);
-    }
-    const p1 = pointAt(pts, b / total);
-    ctx.lineTo(p1[0], p1[1]);
-    ctx.stroke();
-  }
-  let last = 0;
-  function frame(t) {
-    const dt = Math.min(64, t - (last || t)) / 16.7; last = t;
-    ctx.clearRect(0, 0, W, H);
-    // static traces
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(120,160,230,0.12)';
-    ctx.lineJoin = 'round';
-    traces.forEach(pts => drawPath(pts, 0, 1));
-    // nodes
-    nodes.forEach(([x, y], i) => {
-      const a = 0.25 + 0.15 * Math.sin(t * 0.002 + i);
-      ctx.fillStyle = `rgba(90,162,255,${a})`;
-      ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
-    });
-    // pulses: bright blue, a few white-hot
-    pulses.forEach(p => {
-      p.t += p.v * 0.0035 * dt;
-      const head = p.t % 1;
-      const tail = head - p.len;
-      const pts = traces[p.tr];
-      ctx.lineWidth = p.hot ? 2 : 1.6;
-      ctx.strokeStyle = p.hot ? 'rgba(255,255,255,.7)' : '#5b8def';
-      ctx.shadowColor = '#5b8def'; ctx.shadowBlur = 6;
-      if (tail >= 0) drawPath(pts, tail, head);
-      else { drawPath(pts, 0, head); drawPath(pts, tail + 1, 1); }
-      ctx.shadowBlur = 0;
-    });
-    // subtle vignette at the bottom so text stays readable
-  }
-  let raf = 0;
-  function loop(t) { frame(t); raf = requestAnimationFrame(loop); }
-  build();
-  let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { cancelAnimationFrame(raf); build(); if (reduce) frame(0); else raf = requestAnimationFrame(loop); }, 150); });
-  if (reduce) frame(0); else raf = requestAnimationFrame(loop);
-  // pause when hero is offscreen
-  new IntersectionObserver(([e]) => {
-    if (reduce) return;
-    if (e.isIntersecting && !raf) raf = requestAnimationFrame(loop);
-    if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
-  }).observe(cv);
-})();
-</script>
+<section id="contact"><div class="wrap">
+  <h2>Get in <em>touch.</em></h2>
+  <a class="mail" href="mailto:adeniyisamire@gmail.com">adeniyisamire@gmail.com</a>
+  <p class="go" style="margin-top:0"><a href="mailto:adeniyisamire@gmail.com">Send an email</a><a href="https://www.instagram.com/realsamueladeniyi/">Instagram</a><a href="https://github.com/adeniyisamire">GitHub</a><a href="resume.html">Resume</a></p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Samuel Adeniyi</span><span><a href="mailto:adeniyisamire@gmail.com">adeniyisamire@gmail.com</a> &nbsp; <a href="https://www.instagram.com/realsamueladeniyi/">Instagram</a> &nbsp; <a href="https://github.com/adeniyisamire">GitHub</a></span></div></footer>
+<script src="js/theme.js"></script>
+<script src="js/circuit.js"></script>
+<script src="js/board-data.js"></script>
+<script src="js/board.js"></script>
+<script type="module" src="js/view3d.js"></script>
 </body>
 </html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AERIS, Samuel Adeniyi</title>
+<meta name="description" content="AERIS looks for wind a small plane can ride. Try the sensor rig’s decision rule in a simulated wind tunnel and assemble its circuit board.">
+<meta property="og:title" content="AERIS, Samuel Adeniyi"><meta property="og:description" content="AERIS looks for wind a small plane can ride. Try the sensor rig’s decision rule in a simulated wind tunnel and assemble its circuit board.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%231c3fd7'/%3E%3Cpath d='M5 21h7l4-9 5 17 4-8h10' fill='none' stroke='%23e8b84a' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('look')||'dark'}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h8l4-8 4 16 4-8h12" fill="none" stroke="var(--wire)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36" cy="20" r="2.6" fill="currentColor"/></svg>Samuel Adeniyi</a><nav aria-label="Main"><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#awards">Awards</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="resume.html">Resume</a></nav><a class="gh" href="https://github.com/adeniyisamire" aria-label="My GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><button class="mode" type="button" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></header>
+<main id="main">
+<section class="lead"><div class="wrap"><h1>AERIS</h1>
+  <p class="say">Some wind can carry a small plane along and save it fuel. Some will only shake it. AERIS is learning to tell which is which.</p>
+  <dl class="facts"><div><dt>For</dt><dd>Conrad Challenge, team StratoSpartans</dd></div><div><dt>My part</dt><dd>Engineering: sensors, circuit board, firmware</dd></div><div><dt>Status</dt><dd>Being built, first on a breadboard</dd></div></dl>
+</div></section>
+
+<section><div class="wrap"><h2>Fly the probes</h2>
+  <p>The test rig is a box fan with its lower half screened off. That makes slow air, turbulent air and fast smooth air in one tunnel. Slide the two probes through it and watch the rig decide. Drag the tunnel to look around it.</p>
+  <div class="rig" data-rig="full">
+    <div class="v3" data-3d="tunnel" data-label="3D wind tunnel with a fan, two probes on a rod, and streaks of air. Use the arrow keys to turn it."><canvas role="img" aria-label="Simulated wind tunnel: slow air at the bottom, turbulent air in the middle, fast smooth air at the top, with two probes on a sliding rod"></canvas><noscript><p>This drawing needs JavaScript.</p></noscript></div>
+    <div class="ctl"><label for="probe">Probe height<input id="probe" data-r="height" type="range" min="3" max="37" step="1"><output data-r="cm" for="probe"></output></label><button class="btn line" data-r="pause" type="button">Pause</button></div>
+    <div class="read">
+      <div><div class="big" data-r="state" aria-live="polite">Cruise</div><p class="mute" data-r="why" style="margin-top:8px;min-height:3.1em"></p>
+        <ul class="lights"><li data-light="CRUISE" class="on" style="--c:#8fa3f7">Cruise</li><li data-light="CANDIDATE" style="--c:#ffb21a">Candidate</li><li data-light="RIDE" style="--c:#17a85b">Ride</li><li data-light="EXIT" style="--c:#e5392e">Exit</li></ul></div>
+      <table><tbody>
+        <tr><th scope="row">Strong enough<small>at least 4.5 m/s</small></th><td data-r="strong"></td><td class="ok"></td></tr>
+        <tr><th scope="row">Even between probes<small>at most 10 per second</small></th><td data-r="even"></td><td class="ok"></td></tr>
+        <tr><th scope="row">Smooth<small>varies less than 0.35 m/s</small></th><td data-r="smooth"></td><td class="ok"></td></tr>
+      </tbody></table>
+      <figure><svg data-r="trace" height="96" style="width:100%" role="img" aria-label="Airspeed at the lower probe over the last ten seconds"></svg><figcaption>Airspeed at the lower probe, last ten seconds</figcaption></figure>
+    </div>
+    <p class="mute small" style="margin-top:28px">The airflow here is made up. The rule is the real one: this page gave the same answer as the project’s own code on 60,000 test readings.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap"><h2>Build the board</h2>
+  <p>The ESP32 makes the decision in software. Seven logic chips make the same decision in hardware, so each can check the other. This is the third version, modeled from the design file. It has not been made yet.</p>
+  <div class="build"><div class="v3" data-3d="board" data-steps="6" data-label="3D model of the AERIS circuit board. Use the arrow keys to turn it."><svg class="pcb" data-board="build" role="img" aria-label="The AERIS circuit board, assembled in seven steps"></svg></div>
+    <div><ol id="build-steps"></ol><p style="margin-top:20px"><button class="btn" id="build-play" type="button">Assemble it</button></p><p id="part-info">Point at a part to see what it does.</p></div></div>
+</div></section>
+
+<section><div class="wrap"><h2>Where the build is</h2>
+  <ol class="steps">
+    <li><time>August 2026</time><span><b>First plan.</b> Predict useful wind, choose a route, build a sensor system.</span></li>
+    <li><time>December 19</time><span><b>Changed what the rig is for.</b> A fan can’t check a weather forecast, so the rig tests the decision rule instead.</span></li>
+    <li><time>December 22</time><span><b>Redrew the board.</b> The first version gave up after one missed reading.</span></li>
+    <li><time>December 24</time><span><b>Third board.</b> In simulation it matched the rule on all 320,000 readings, with no design rule errors.</span></li>
+    <li class="now"><i>Now</i><span><b>Breadboard rig.</b> Wire the sensors, load the firmware and record the first 60 seconds of real air.</span></li>
+    <li><i>Next</i><span><b>Calibrate.</b> The probes must agree with a handheld wind meter within 0.5 m/s, three times in a row.</span></li>
+    <li><time>January 7, 2027</time><span><b>Conrad Challenge entry due.</b></span></li>
+  </ol>
+  <figure class="photo" style="margin-top:44px"><img src="img/aeris-team.webp" width="1400" height="989" alt="The three AERIS teammates beside a whiteboard with the project’s name, equations and a sketch of a plane" loading="lazy"><figcaption>Our team, the StratoSpartans. I’m on the left.</figcaption></figure>
+  <p class="mute small" style="margin-top:26px">AERIS is a three-person project. My teammates lead the physics and the machine learning. The firmware and board design were made with help from Claude, an AI assistant.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Samuel Adeniyi</span><span><a href="mailto:adeniyisamire@gmail.com">adeniyisamire@gmail.com</a> &nbsp; <a href="https://www.instagram.com/realsamueladeniyi/">Instagram</a> &nbsp; <a href="https://github.com/adeniyisamire">GitHub</a></span></div></footer>
+<script src="js/theme.js"></script>
+<script src="js/board-data.js"></script>
+<script src="js/board.js"></script>
+<script src="js/rig.js"></script>
+<script type="module" src="js/view3d.js"></script>
+</body>
+</html>

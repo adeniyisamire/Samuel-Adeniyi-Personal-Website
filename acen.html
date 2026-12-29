@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACEN, Samuel Adeniyi</title>
+<meta name="description" content="ACEN predicts a school’s electricity use and keeps its monthly peak down. Diagrams of the hardware, how it decides, simulation results and the plan.">
+<meta property="og:title" content="ACEN, Samuel Adeniyi"><meta property="og:description" content="ACEN predicts a school’s electricity use and keeps its monthly peak down. Diagrams of the hardware, how it decides, simulation results and the plan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%231c3fd7'/%3E%3Cpath d='M5 21h7l4-9 5 17 4-8h10' fill='none' stroke='%23e8b84a' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('look')||'dark'}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h8l4-8 4 16 4-8h12" fill="none" stroke="var(--wire)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36" cy="20" r="2.6" fill="currentColor"/></svg>Samuel Adeniyi</a><nav aria-label="Main"><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#awards">Awards</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="resume.html">Resume</a></nav><a class="gh" href="https://github.com/adeniyisamire" aria-label="My GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><button class="mode" type="button" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></header>
+<main id="main">
+<section class="lead"><div class="wrap"><h1>ACEN</h1>
+  <p class="say">One bad hour can set a school’s electricity bill for the whole month. ACEN sees that hour coming and gets ahead of it.</p>
+  <dl class="facts"><div><dt>Name</dt><dd>AI Community Energy Network</dd></div><div><dt>For</dt><dd>Samsung Solve for Tomorrow, with a survey of 418 students and staff</dd></div><div><dt>Status</dt><dd>Designed and simulated. Not built yet</dd></div></dl>
+</div></section>
+
+<section><div class="wrap"><h2>Holding the peak down</h2>
+  <p>A utility bills a large school partly on its single highest demand each month. A battery can cover the top of that peak. The hard part is knowing how low it can hold the line without running out, which is why ACEN needs a forecast.</p>
+  <div class="day"><svg id="day" role="img" aria-label="Electricity demand through an example school day, with the part a battery covers shaded"></svg>
+    <div class="ctl"><label for="cap">Battery size<input id="cap" type="range" min="0" max="400" step="10" value="200"><output id="capOut" for="cap"></output></label></div>
+    <p class="res" id="dayRes" aria-live="polite"></p><p class="mute small" style="margin-top:8px">An invented school day, not Skyline’s data. The rate is Puget Sound Energy’s for large buildings, October to March.</p></div>
+</div></section>
+
+<section><div class="wrap"><h2>How it decides</h2>
+  <ol class="loop"><li><b>Measure</b><span>Read the meter and sensors.</span></li><li><b>Forecast</b><span>Predict the next 36 hours. The model retrains itself every hour.</span></li><li><b>Set a level</b><span>Find the lowest peak the battery can really hold.</span></li><li><b>Act</b><span>Switch between the battery and the wall.</span></li><li><b>Keep score</b><span>Log every watt, including the ones ACEN uses itself.</span></li></ol>
+  <p class="back">Then it starts again. The whole controller is under 250 lines of C, and the prediction model fits in about 28 kB of memory with no cloud.</p>
+</div></section>
+
+<section><div class="wrap"><h2>The classroom unit</h2>
+  <p>A small, safe version that runs on 12 volts and never touches the building’s wiring. It exists to prove the forecast and the bookkeeping on real hardware.</p>
+  <div class="v3" style="margin-top:34px" data-3d="wiring" data-label="3D wiring diagram of the ACEN classroom unit. Use the arrow keys to turn it."><div class="scroll" tabindex="0" role="region" aria-label="Wiring diagram"><svg class="wire" viewBox="0 0 860 400" role="img" aria-label="Wiring of the ACEN classroom unit. A 12 volt adapter and a battery both feed four relays. The relays feed outlets named Homes, Library and School. A solar panel and a charger fill the battery. The ESP32 reads six meters and switches the relays."><path class="l" d="M170 80H480"/><path class="f" d="M170 80H480"/><path class="l" d="M170 335H250"/><path class="f" d="M170 335H250"/><path class="l" d="M400 335H480"/><path class="f" d="M400 335H480"/><path class="l" d="M170 208H210V315H250"/><path class="f" d="M170 208H210V315H250"/><path class="l" d="M620 80H700"/><path class="f" d="M620 80H700"/><path class="l" d="M620 208H700"/><path class="f" d="M620 208H700"/><path class="l" d="M620 335H700"/><path class="f" d="M620 335H700"/><path class="l" d="M325 80V165"/><path class="sig" d="M400 208H480"/><rect class="b " x="20" y="45" width="150" height="70" rx="6"/><text class="" x="95.0" y="77.0" text-anchor="middle">12 V adapter</text><text class="s" x="95.0" y="97.0" text-anchor="middle">from the wall</text><rect class="b " x="20" y="173" width="150" height="70" rx="6"/><text class="" x="95.0" y="205.0" text-anchor="middle">Charger</text><text class="s" x="95.0" y="225.0" text-anchor="middle">switched by a relay</text><rect class="b " x="20" y="300" width="150" height="70" rx="6"/><text class="" x="95.0" y="332.0" text-anchor="middle">Solar panel</text><text class="s" x="95.0" y="352.0" text-anchor="middle">tilts 10° to 50°</text><rect class="b k" x="250" y="165" width="150" height="86" rx="6"/><text class="kt" x="325.0" y="205.0" text-anchor="middle">ESP32</text><text class="ks" x="325.0" y="225.0" text-anchor="middle">makes the calls</text><rect class="b " x="250" y="300" width="150" height="70" rx="6"/><text class="" x="325.0" y="332.0" text-anchor="middle">Battery</text><text class="s" x="325.0" y="352.0" text-anchor="middle">0.09 kWh, 12 V</text><rect class="b " x="480" y="45" width="140" height="325" rx="6"/><text class="" x="550.0" y="204.5" text-anchor="middle">Relays</text><text class="s" x="550.0" y="224.5" text-anchor="middle">pick the source</text><rect class="b " x="700" y="45" width="140" height="70" rx="6"/><text class="" x="770.0" y="77.0" text-anchor="middle">Homes</text><text class="s" x="770.0" y="97.0" text-anchor="middle">outlet</text><rect class="b " x="700" y="173" width="140" height="70" rx="6"/><text class="" x="770.0" y="205.0" text-anchor="middle">Library</text><text class="s" x="770.0" y="225.0" text-anchor="middle">outlet</text><rect class="b " x="700" y="300" width="140" height="70" rx="6"/><text class="" x="770.0" y="332.0" text-anchor="middle">School</text><text class="s" x="770.0" y="352.0" text-anchor="middle">outlet</text><circle class="m" cx="325" cy="122" r="8"/><circle class="m" cx="210" cy="335" r="8"/><circle class="m" cx="440" cy="335" r="8"/><circle class="m" cx="660" cy="80" r="8"/><circle class="m" cx="660" cy="208" r="8"/><circle class="m" cx="660" cy="335" r="8"/></svg></div></div>
+  <div class="pick" role="group" aria-label="Where the power comes from"><button type="button" data-wire="wall" aria-pressed="true">Run on the wall</button><button type="button" data-wire="battery" aria-pressed="false">Run on the battery</button><button type="button" data-wire="crash" aria-pressed="false">Crash the ESP32</button></div>
+  <p class="under" id="wire-info" aria-live="polite">Running on the wall. The adapter feeds the outlets while the charger and the sun fill the battery.</p>
+  <p class="mute small">Moving dots are electricity. Gold posts are power meters.</p>
+  <h3 style="margin-top:56px">Take it apart</h3>
+  <div class="v3" style="margin-top:20px;--h:clamp(360px,46vw,580px)" data-3d="unit" data-label="3D model of the ACEN classroom unit. Use the arrow keys to turn it."><img class="cad" src="img/acen-node-front.webp" width="602" height="410" alt="Front of the ACEN classroom unit, with model homes, a library and a school under a solar panel" loading="lazy"></div>
+  <div class="slide"><label for="apart">Pull apart</label><input id="apart" type="range" min="0" max="100" value="0"></div>
+  <p class="under" id="unit-info">Point at a part to see what it is. This is the real CAD model, slightly simplified.</p>
+  <h3 style="margin-top:44px">The wall reader</h3>
+  <figure class="photo" style="margin-top:20px"><div class="v3" data-3d="reader" data-label="3D model of the ACEN wall reader. Use the arrow keys to turn it."><img class="cad" src="img/acen-wall-reader.webp" width="470" height="450" alt="House-shaped wall reader with a small screen that says Air on since 5:02" loading="lazy"></div><figcaption>It notes when lights and air vents run, with no camera and no microphone.</figcaption></figure>
+</div></section>
+
+<section><div class="wrap"><h2>Does predicting help? Yes, modestly</h2>
+  <p>I replayed a year of real meter readings from 38 schools the model had never seen, with the same battery run five ways. Average saved per school, per year:</p>
+  <div class="bars"><div class=""><span>Fixed timer</span><i style="--v:0.145">$894</i></div><div class=""><span>Fixed limit</span><i style="--v:0.460">$2,838</i></div><div class=""><span>Same as last week</span><i style="--v:0.525">$3,242</i></div><div class="us"><span>ACEN’s forecast</span><i style="--v:0.558">$3,447</i></div><div class=""><span>Perfect foresight</span><i style="--v:1.000">$6,174</i></div></div>
+  <p class="mute small" style="margin-top:22px">Simulated on 2017 readings from Washington, DC schools, from the <a href="https://doi.org/10.1038/s41597-020-00712-x">Building Data Genome Project 2</a>. Nothing has been measured in a real building yet.</p>
+</div></section>
+
+<section><div class="wrap"><h2>The plan</h2>
+  <div class="two" style="margin-top:32px"><div><h3>Cheapest fixes first</h3>
+    <ol class="steps"><li><b>Timers</b><span>Find equipment that runs while the school is closed.</span></li><li><b>Motors</b><span>Turn off what doesn’t need to run overnight.</span></li><li><b>Heating and cooling</b><span>Ease it for up to an hour at the peak.</span></li><li><b>Battery</b><span>Only then. It is the most expensive way to save.</span></li></ol></div>
+  <div><h3>Then prove it</h3>
+    <ol class="steps"><li><b>Build</b><span>Print the case and wire it, with someone qualified checking before power goes on.</span></li><li><b>9 days</b><span>Watch and learn, without controlling anything.</span></li><li><b>2 weeks on</b><span>ACEN in control.</span></li><li><b>2 weeks off</b><span>Same devices, ACEN only watching. Compare, and publish the result either way.</span></li></ol></div></div>
+  <p style="margin-top:30px"><a href="https://github.com/adeniyisamire/ACEN">Code, parts list and every result</a></p>
+  <p style="margin-top:8px"><a href="https://claude.ai/artifact/Q3ao2s4atnrFR6HTBEFDpv">Full CAD model of the unit</a></p>
+  <p class="mute small" style="margin-top:10px">The code was written with Claude, an AI assistant.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Samuel Adeniyi</span><span><a href="mailto:adeniyisamire@gmail.com">adeniyisamire@gmail.com</a> &nbsp; <a href="https://www.instagram.com/realsamueladeniyi/">Instagram</a> &nbsp; <a href="https://github.com/adeniyisamire">GitHub</a></span></div></footer>
+<script src="js/theme.js"></script>
+<script src="js/acen.js"></script>
+<script type="module" src="js/view3d.js"></script>
+</body>
+</html>

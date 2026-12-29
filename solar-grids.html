@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much solar can a neighborhood grid take? Samuel Adeniyi</title>
+<meta name="description" content="A simulation study of rooftop solar on six benchmark grids: single-phase connection cuts how much fits, and smart inverters win some of it back.">
+<meta property="og:title" content="How much solar can a neighborhood grid take? Samuel Adeniyi"><meta property="og:description" content="A simulation study of rooftop solar on six benchmark grids: single-phase connection cuts how much fits, and smart inverters win some of it back.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%231c3fd7'/%3E%3Cpath d='M5 21h7l4-9 5 17 4-8h10' fill='none' stroke='%23e8b84a' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('look')||'dark'}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h8l4-8 4 16 4-8h12" fill="none" stroke="var(--wire)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="36" cy="20" r="2.6" fill="currentColor"/></svg>Samuel Adeniyi</a><nav aria-label="Main"><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#awards">Awards</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="resume.html">Resume</a></nav><a class="gh" href="https://github.com/adeniyisamire" aria-label="My GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><button class="mode" type="button" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></header>
+<main id="main">
+<section class="lead plain"><div class="wrap"><h1>How much solar can a neighborhood grid take?</h1>
+  <p class="say">Studies often assume rooftop panels spread their power evenly over a grid’s three live wires. Real homes often use just one.</p>
+  <p class="go"><a href="papers/Adeniyi-single-phase-solar.pdf">Read the paper (PDF)</a><a href="https://github.com/adeniyisamire/Research---pv-singlephase-voltvar-hosting">Code and results</a><a href="https://doi.org/10.5281/zenodo.25464518">Zenodo record</a></p>
+</div></section>
+<section><div class="wrap"><h2>Try it on six grids</h2>
+  <p>A bar shows how much solar fits before the voltage gets too high or the equipment overloads. At 1.00, the panels add up to exactly what the neighborhood’s transformer is rated for.</p>
+  <div class="pick" role="group" aria-label="How the panels are connected"><button type="button" data-hc="0" aria-pressed="true">Spread evenly</button><button type="button" data-hc="1" aria-pressed="false">One random wire each</button><button type="button" data-hc="2" aria-pressed="false">Add smart inverters</button></div>
+  <div class="bars hc" id="hc"><div data-v="2.05,0.73,0.93"><span>Rural 1</span><i style="--v:1.000">2.05</i></div><div data-v="1.17,0.7,0.96"><span>Rural 2</span><i style="--v:0.571">1.17</i></div><div data-v="1.22,0.66,0.88"><span>Rural 3</span><i style="--v:0.595">1.22</i></div><div data-v="1.35,0.61,0.79"><span>Suburban 4</span><i style="--v:0.659">1.35</i></div><div data-v="1.18,0.66,0.97"><span>Suburban 5</span><i style="--v:0.576">1.18</i></div><div data-v="1.59,0.9,1.47"><span>Urban 6</span><i style="--v:0.776">1.59</i></div></div>
+  <p class="under" id="hc-say" aria-live="polite">The even spread that many studies assume. Smart inverters off.</p>
+  <p class="mute small">Middle results over ten random connections per grid. Smart inverters here use Volt–VAR control, which adjusts reactive power to hold the voltage down.</p>
+</div></section>
+<section><div class="wrap"><h2>What I’d trust, and what I wouldn’t</h2>
+  <div class="lanes">
+    <div><b>Solid</b><span>Smart inverters helped in every random draw and every case tested.</span><span>The typical gain was 29% to 48% with single-wire solar.</span></div>
+    <div><b>Shaky</b><span>Connecting to one wire cut capacity by 40% to 65%, but that depends on a cable property I couldn’t verify.</span><span>Across plausible values the cut ranged from 17% to 73%.</span></div>
+    <div><b>Not tested</b><span>These are simulations of German benchmark grids, not measurements of real streets.</span><span>The paper hasn’t been peer reviewed.</span></div>
+  </div>
+  <p class="mute small" style="margin-top:18px">AI was used substantially. Claude proposed the topic and plan, wrote the first code, ran the first simulations and drafted the text. I then modified code, reran the simulations, analyzed the results and drafted parts of the paper, and I’m responsible for it. The paper’s section 3.7 has the full account.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Samuel Adeniyi</span><span><a href="mailto:adeniyisamire@gmail.com">adeniyisamire@gmail.com</a> &nbsp; <a href="https://www.instagram.com/realsamueladeniyi/">Instagram</a> &nbsp; <a href="https://github.com/adeniyisamire">GitHub</a></span></div></footer>
+<script src="js/theme.js"></script>
+<script src="js/grids.js"></script>
+</body>
+</html>
