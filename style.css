@@ -140,4 +140,4 @@ h2+p{margin-top:18px}
 }
 @media (max-width:380px){.top .name{font-size:16px;gap:8px}.top .name svg{width:34px;height:34px}.top .wrap{column-gap:22px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.desk{display:none}.top,footer{display:none}}
+@media print{:root{--sheet:#fff!important;--ink:#12161f!important;--mute:#566072!important;--blue:#1c3fd7!important}.top,footer,.desk .bar{display:none}.desk{background:none;padding:0}.sheet{padding:0;max-width:none;font-size:11pt}}
