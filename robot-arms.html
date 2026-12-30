@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot arms and a CNC box, Samuel Adeniyi</title>
+<meta name="description" content="Two robot arms that hand a block to each other, and a wooden box cut by my own CNC code. Both in 3D.">
+<meta property="og:title" content="Robot arms and a CNC box, Samuel Adeniyi"><meta property="og:description" content="Two robot arms that hand a block to each other, and a wooden box cut by my own CNC code. Both in 3D.">
+<meta property="og:image" content="https://adeniyisamire.github.io/Samuel-Adeniyi-Personal-Website/img/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Samuel Adeniyi’s SA logo in white on a near-black and blue background"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f7ff'/%3E%3Cstop offset='1' stop-color='%235b8def'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='%230b1a38'/%3E%3Cpath fill='url(%23g)' d='M28 6H11a6 6 0 0 0 0 12h10a2 2 0 0 1 0 4H7.5L4 26h17a6 6 0 0 0 0-12H11a2 2 0 0 1 0-4h13.5z'/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="img/icon-navy-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=t">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('look')||'dark'}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f7ff"/><stop offset="1" stop-color="#5b8def"/></linearGradient></defs><rect x=".5" y=".5" width="31" height="31" rx="6.5" fill="#0b1a38" stroke="#9dbcff" stroke-opacity=".45"/><path fill="url(#sg)" d="M28 6H11a6 6 0 0 0 0 12h10a2 2 0 0 1 0 4H7.5L4 26h17a6 6 0 0 0 0-12H11a2 2 0 0 1 0-4h13.5z"/></svg>Samuel Adeniyi</a><nav aria-label="Main"><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#awards">Awards</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="resume.html">Resume</a></nav><a class="gh" href="https://github.com/adeniyisamire" aria-label="My GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><button class="mode" type="button" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></header>
+<main id="main">
+<section class="lead"><div class="wrap"><h1>Robot arms and a wooden box</h1>
+  <p class="say">I programmed robot arms to pass a block between them, and cut a box from one piece of wood with my own machine code.</p>
+  <dl class="facts"><div><dt>For</dt><dd>Computer Integrated Manufacturing class</dd></div><div><dt>When</dt><dd>April to June 2026</dd></div><div><dt>Tools</dt><dd>Lynxmotion arms, VEX V5, Fusion, a CNC mill</dd></div></dl>
+</div></section>
+
+<section data-demo><div class="wrap"><h2>Two arms, one block</h2>
+  <p>Arm 1 sets the block down and sends a signal through the breadboard. Only then does arm 2 move. Engineers call this a handshake: it keeps two machines from grabbing at the same time.</p>
+  <div class="demo"><div class="v3" style="--h:clamp(320px,40vw,500px)" data-3d="arm" data-label="3D model of two robot arms passing an orange block. Use the arrow keys to turn it."><img src="img/arm-two.webp" width="1200" height="1082" alt="Two robot arms on metal plates, joined by wires through a breadboard" loading="lazy"></div>
+    <div><ol><li><button type="button" data-step="1">Start above the block</button></li><li><button type="button" data-step="2">Open and come down</button></li><li><button type="button" data-step="3">Grip it and lift</button></li><li><button type="button" data-step="4">Swing the base from 3 to 32</button></li><li><button type="button" data-step="5">Lower the block</button></li><li><button type="button" data-step="6">Let go</button></li><li><button type="button" data-step="7">Send the signal</button></li><li><button type="button" data-step="8">Arm 2 takes over</button></li></ol><p style="margin-top:18px"><button class="btn" type="button" data-do="play">Pause</button></p></div></div>
+  <p class="mute small" style="margin-top:18px">Arm 1 follows the six steps written in my notebook. Arm 2 follows my sketch. Sizes are approximate.</p>
+</div></section>
+
+<section><div class="wrap"><h2>How it connects</h2>
+  <ol class="steps">
+    <li><i>Computer</i><span><b>Sets the poses.</b> I save the position of the base, shoulder, elbow, wrist and gripper for each step.</span></li>
+    <li><i>Servo controller</i><span><b>Moves the arm.</b> The green board turns each pose into motor positions.</span></li>
+    <li><i>VEX controller</i><span><b>Starts the run.</b> A switch on it tells the first arm to go.</span></li>
+    <li><i>Breadboard</i><span><b>Carries the signals.</b> Each one is a 1 or a 0: go, or wait.</span></li>
+  </ol>
+  <div class="shots4"><figure><img src="img/arm-one.webp" width="1200" height="1028" alt="A black robot arm with its green controller board on a metal plate" loading="lazy"><figcaption>The arm and its controller.</figcaption></figure>
+  <figure><img src="img/arm-two.webp" width="1200" height="1082" alt="Two robot arms joined by wires through a white breadboard" loading="lazy"><figcaption>Two arms wired together.</figcaption></figure>
+  <figure><img src="img/arm-board.webp" width="1200" height="900" alt="Close-up of the green servo controller with colored servo wires" loading="lazy"><figcaption>Servo wires on the controller.</figcaption></figure>
+  <figure><img src="img/arm-sketch.webp" width="1200" height="774" alt="Six small pen sketches of two robot arms passing a block" loading="lazy"><figcaption>My plan for the handoff.</figcaption></figure></div>
+  <p class="mute small" style="margin-top:22px">The arms are kits, and I worked with a partner. The work was the wiring, the motion steps and the signals.</p>
+</div></section>
+
+<section><div class="wrap"><h2>Machines that react</h2>
+  <p>I also built and coded VEX machines that respond to sensors. In this program, the motors slow to 25% when something comes within 10 inches and return to 100% when it’s clear. A bumper switch stops everything.</p>
+  <div class="shots4"><figure><img src="img/vex-code.webp" width="1000" height="1233" alt="Block code on a screen above a VEX build with wheels, gears and red switches" loading="lazy"><figcaption>The distance sensor program.</figcaption></figure>
+  <figure><img src="img/conveyor.webp" width="1000" height="1042" alt="A small conveyor belt with two sensors above it and a VEX controller in front" loading="lazy"><figcaption>A conveyor with sensors along one side.</figcaption></figure></div>
+</div></section>
+
+<section data-demo><div class="wrap"><h2>Cut from one block</h2>
+  <p>I drew this box in Fusion and turned it into code for a CNC mill. This model runs my real code, so the cutter takes the same path it took through the wood.</p>
+  <div class="v3" style="margin-top:28px" data-3d="carve" data-label="3D model of a cutter carving a six-sided box from a wooden block. Use the arrow keys to turn it."><img class="cad" src="img/box-halves.webp" width="565" height="349" alt="The two finished halves of the wooden box" loading="lazy"></div>
+  <div class="cnc"><div class="pick" style="margin:0" role="group" aria-label="What to show"><button type="button" data-run="0" aria-pressed="true">Cut the base</button><button type="button" data-run="1" aria-pressed="false">Cut the lid</button><button type="button" data-run="done" aria-pressed="false">Finished box</button></div><button class="btn" type="button" data-do="play">Pause</button><label>Progress <input type="range" min="0" max="1000" value="0"></label><output></output></div>
+  <div class="trio small" style="margin-top:36px"><div><b>2.4 in</b><span>across the flat sides</span></div><div><b>0.02 in</b><span>of room for the lid to fit</span></div><div><b>10 min</b><span>of cutting for both halves*</span></div></div>
+  <p class="mute small" style="margin-top:12px">*Worked out from the speeds in the code, not timed.</p>
+  <div class="shots4"><figure><img src="img/box-halves.webp" width="565" height="349" alt="The base and lid of a six-sided wooden box, side by side" loading="lazy"><figcaption>The real halves. The one with the step fits inside the other.</figcaption></figure>
+  <figure><img src="img/box-closed.webp" width="410" height="400" alt="The six-sided wooden box, closed" loading="lazy"><figcaption>Closed.</figcaption></figure></div>
+  <p style="margin-top:26px">It took about ten days, and two of those went to fixing code that wouldn’t run. Next time I’d pick a harder shape.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Samuel Adeniyi</span><span><a href="mailto:adeniyisamire@gmail.com">adeniyisamire@gmail.com</a> &nbsp; <a href="https://www.instagram.com/realsamueladeniyi/">Instagram</a> &nbsp; <a href="https://github.com/adeniyisamire">GitHub</a></span></div></footer>
+<script src="js/theme.js"></script>
+<script type="module" src="js/view3d.js"></script>
+</body>
+</html>
