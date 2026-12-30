@@ -156,3 +156,5 @@ h2+p{margin-top:18px}
 .pick a{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:500 15.5px var(--sans);text-decoration:none}.pick a:hover{border-color:var(--blue)}section[id]{scroll-margin-top:64px}
 @media (max-width:860px){.how,.trace{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.how{gap:26px 14px}.how b{font-size:16px}.how span{font-size:14.5px}}
 .rows figure video.wide{width:100%;background:#e9ebef}
+.bot{margin-top:34px}.bot h3{font:600 20px/1.3 var(--sans)}.bot h3+p{margin-top:8px}.bot .v3{margin-top:18px}.bot .v3>img{width:100%;height:auto;border-radius:8px}.bot .cnc{gap:10px 20px}.bot .cnc .pick{flex-basis:100%}.bot output{min-height:3em}
+.bot .cnc+p{margin-top:14px}

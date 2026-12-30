@@ -1,7 +1,7 @@
 // 3D viewer shared by every model on the site. Put data-3d="name" on a box that holds a flat picture:
 // the picture stays if the browser can't draw 3D. Drag to turn, buttons or arrow keys work too.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js' };
+const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js', robot: './scene-robot.js' };
 
 async function mount(box) {
   const T = await import('./three/three.module.min.js');
