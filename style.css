@@ -176,7 +176,7 @@ details.more{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px 
 .pj-m .trio{display:grid;align-content:center;min-height:240px;padding:28px;border-radius:8px;background:radial-gradient(90% 120% at 85% 0,var(--glow),transparent 70%),var(--tint)}.pj-m .trio b{font-size:clamp(30px,3.4vw,50px)}
 .idx.on .pj-t{cursor:pointer}.idx.on .pj-t:hover,.idx.on .pj-t[aria-expanded=true]{color:var(--blue)}.idx.on h4:has([aria-expanded=false])+.pj-b{display:none}
 @media (min-width:861px){
-  .idx.on{position:relative;padding-right:calc(60% + 20px)}
+  .idx.on{position:relative;min-height:712px;padding-right:calc(60% + 20px)}
   .idx.on .pj-b{position:absolute;top:0;right:0;bottom:0;width:60%;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--sheet);animation:pj .28s ease-out}
   .idx.on .pj-x{padding:20px 12px 8px}.idx.on .pj-m .trio{aspect-ratio:16/9.6}
   .idx.on .pj-t{padding-right:18px}.idx.on .pj-t[aria-expanded=true]{border-top-color:var(--wire)}
