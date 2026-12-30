@@ -3,7 +3,8 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js', robot: './scene-robot.js', pencap: './scene-prints.js', hexbox: './scene-prints.js', swim: './scene-prints.js', armbot: './scene-armbot.js' };
 
-async function mount(box) {
+// Returns a function that shuts the model down again, for places that swap models.
+export async function mount(box) {
   const T = await import('./three/three.module.min.js');
   const canvas = document.createElement('canvas');
   const gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -46,6 +47,7 @@ async function mount(box) {
   let raf = 0, last = 0;
   const size = () => { const w = box.clientWidth, h = canvas.clientHeight; if (!w || !h) return; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); world.dirty = true; };
   const frame = t => {
+    if (world.off) return;
     raf = requestAnimationFrame(frame);
     const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
     if (s.spin) { s.a = home.a + Math.sin(t / 4200) * (s.sway || .38); world.dirty = true; }
@@ -57,8 +59,9 @@ async function mount(box) {
     gl.render(scene, cam);
   };
   new ResizeObserver(size).observe(canvas); size();
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } } else { cancelAnimationFrame(raf); raf = 0; } }).observe(box);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !world.off) { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } } else { cancelAnimationFrame(raf); raf = 0; } }).observe(box);
   document.querySelector('.mode')?.addEventListener('click', world.redraw);
+  return () => { cancelAnimationFrame(raf); raf = 0; world.off = true; gl.dispose(); gl.forceContextLoss(); };
 }
 
 const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); mount(e.target).catch(err => { console.warn('3D is not available, showing the flat picture.', err.message); e.target.querySelector(':scope > canvas[tabindex]')?.remove(); e.target.classList.remove('live'); }); } }), { rootMargin: '300px' });
