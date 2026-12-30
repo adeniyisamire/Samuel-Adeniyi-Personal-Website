@@ -1,7 +1,7 @@
 // 3D viewer shared by every model on the site. Put data-3d="name" on a box that holds a flat picture:
 // the picture stays if the browser can't draw 3D. Drag to turn, buttons or arrow keys work too.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js', robot: './scene-robot.js' };
+const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js', robot: './scene-robot.js', pencap: './scene-prints.js', hexbox: './scene-prints.js', swim: './scene-prints.js', armbot: './scene-armbot.js' };
 
 async function mount(box) {
   const T = await import('./three/three.module.min.js');
@@ -12,10 +12,10 @@ async function mount(box) {
   scene.add(new T.HemisphereLight(0xffffff, 0x5a6a99, 2.1));
   const sun = new T.DirectionalLight(0xffffff, 2.3); sun.position.set(-.5, 1, .8); scene.add(sun);
   const s = { a: .5, b: .6, d: 400, fit: 1, min: .08, max: 1.5, spin: !calm };
-  const world = { T, scene, box, calm, s, look, dirty: true, tick: null, pick: null, redraw() { world.dirty = true; } };
+  const world = { T, scene, box, calm, gl, sun, s, look, dirty: true, tick: null, pick: null, redraw() { world.dirty = true; } };
   const make = (await import(SCENES[box.dataset['3d']]))[box.dataset['3d']];
   await make(world);
-  const home = { a: s.a, b: s.b, d: s.d };
+  const home = world.home = { a: s.a, b: s.b, d: s.d };
 
   canvas.tabIndex = 0; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', box.dataset.label);
   const bar = document.createElement('div'); bar.className = 'v3bar';

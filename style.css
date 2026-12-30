@@ -158,3 +158,12 @@ h2+p{margin-top:18px}
 .rows figure video.wide{width:100%;background:#e9ebef}
 .bot{margin-top:34px}.bot h3{font:600 20px/1.3 var(--sans)}.bot h3+p{margin-top:8px}.bot .v3{margin-top:18px}.bot .v3>img{width:100%;height:auto;border-radius:8px}.bot .cnc{gap:10px 20px}.bot .cnc .pick{flex-basis:100%}.bot output{min-height:3em}
 .bot .cnc+p{margin-top:14px}
+
+/* 3D prints and the robotic arm */
+[hidden]{display:none!important}.v3.lit .v3bar span{margin-right:auto;padding:5px 12px;border-radius:99px;background:rgba(7,11,22,.62);color:#fff}.v3+.pick{margin-top:14px}
+.make{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,4vw,60px);margin-top:28px;align-items:start}.make p+p{margin-top:14px}.make .facts{gap:14px 34px}.make .go{margin-top:22px}
+.note{margin-top:20px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);font-size:15.5px;line-height:1.5}.note b{font-weight:600}.note.hot{border-color:var(--gold)}
+details.more{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}details.more+details.more{margin-top:0;border-top:0}details.more summary{padding:16px 0;font-weight:600;font-size:18px;cursor:pointer}details.more summary:hover{color:var(--blue)}details.more>:last-child{margin-bottom:26px}details.more .steps{margin-top:6px}details.more ul{margin:0;padding-left:1.2em;max-width:62ch}details.more li{margin:5px 0}
+.do{list-style:none;counter-reset:d;margin:6px 0 0;padding:0;max-width:900px}.do li{counter-increment:d;display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:13px 0;border-top:1px solid var(--line);margin:0}.do li::before{content:counter(d);font:14px/1.75 var(--mono);color:var(--blue)}.do b{display:block;font-weight:600}.do span{color:var(--mute);white-space:pre-line}
+.buy td:nth-child(2){white-space:nowrap}.buy td:last-child{color:var(--mute)}.view{margin-top:14px}.make+.cnc{margin-top:14px}
+@media (max-width:860px){.make{grid-template-columns:minmax(0,1fr)}}@media (max-width:600px){.buy td,.buy th{padding-right:12px}}
