@@ -4,6 +4,7 @@
 # The date can be 2027-01-20, or just 2027-01 if the day doesn't matter.
 # A date in the future shows as "coming up". Anything older than a year drops off by itself.
 2027-01-07 | Conrad Challenge entry due for AERIS | aeris.html
+2026-12-30 | Designed a 3D printer that switches between four filaments | printer.html
 2026-12-30 | Put my pen cover and six-sided box on Printables, free to download | prints.html
 2026-12-24 | Sunledger went live | sunledger.html
 2026-12 | Finished MIT Beaver Works’ fall program in digital logic and computer design | activities/research.html
