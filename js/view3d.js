@@ -1,7 +1,7 @@
 // 3D viewer shared by every model on the site. Put data-3d="name" on a box that holds a flat picture:
 // the picture stays if the browser can't draw 3D. Drag to turn, buttons or arrow keys work too.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js', robot: './scene-robot.js', pencap: './scene-prints.js', hexbox: './scene-prints.js', swim: './scene-prints.js', armbot: './scene-armbot.js' };
+const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js', robot: './scene-robot.js', pencap: './scene-prints.js', hexbox: './scene-prints.js', swim: './scene-prints.js', armbot: './scene-armbot.js', desk: './scene-desk.js' };
 
 // Returns a function that shuts the model down again, for places that swap models.
 export async function mount(box) {
@@ -13,7 +13,7 @@ export async function mount(box) {
   scene.add(new T.HemisphereLight(0xffffff, 0x5a6a99, 2.1));
   const sun = new T.DirectionalLight(0xffffff, 2.3); sun.position.set(-.5, 1, .8); scene.add(sun);
   const s = { a: .5, b: .6, d: 400, fit: 1, min: .08, max: 1.5, spin: !calm };
-  const world = { T, scene, box, calm, gl, sun, s, look, dirty: true, tick: null, pick: null, redraw() { world.dirty = true; } };
+  const world = { T, scene, cam, box, calm, gl, sun, s, look, dirty: true, tick: null, pick: null, redraw() { world.dirty = true; } };
   const make = (await import(SCENES[box.dataset['3d']]))[box.dataset['3d']];
   await make(world);
   const home = world.home = { a: s.a, b: s.b, d: s.d };
@@ -56,7 +56,7 @@ export async function mount(box) {
     world.dirty = false;
     const d = s.d * Math.max(1, s.fit / cam.aspect) * (world.far || 1);
     cam.position.set(look.x + Math.sin(s.a) * Math.cos(s.b) * d, look.y + Math.sin(s.b) * d, look.z + Math.cos(s.a) * Math.cos(s.b) * d); cam.lookAt(look);
-    gl.render(scene, cam);
+    gl.render(scene, cam); world.after?.();
   };
   new ResizeObserver(size).observe(canvas); size();
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !world.off) { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } } else { cancelAnimationFrame(raf); raf = 0; } }).observe(box);
