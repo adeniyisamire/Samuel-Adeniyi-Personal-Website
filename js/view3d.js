@@ -1,7 +1,7 @@
 // 3D viewer shared by every model on the site. Put data-3d="name" on a box that holds a flat picture:
 // the picture stays if the browser can't draw 3D. Drag to turn, buttons or arrow keys work too.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js', robot: './scene-robot.js', pencap: './scene-prints.js', hexbox: './scene-prints.js', swim: './scene-prints.js', armbot: './scene-armbot.js', planet: './scene-planet.js' };
+const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js', robot: './scene-robot.js', pencap: './scene-prints.js', hexbox: './scene-prints.js', swim: './scene-prints.js', armbot: './scene-armbot.js', space: './scene-space.js' };
 
 // Returns a function that shuts the model down again, for places that swap models.
 export async function mount(box) {
@@ -15,7 +15,7 @@ export async function mount(box) {
   const s = { a: .5, b: .6, d: 400, fit: 1, min: .08, max: 1.5, spin: !calm };
   const world = { T, scene, cam, box, calm, gl, sun, s, look, dirty: true, tick: null, pick: null, redraw() { world.dirty = true; } };
   const make = (await import(SCENES[box.dataset['3d']]))[box.dataset['3d']];
-  await make(world);
+  box.world = world; await make(world);
   const home = world.home = { a: s.a, b: s.b, d: s.d };
 
   canvas.tabIndex = 0; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', box.dataset.label);
@@ -64,7 +64,7 @@ export async function mount(box) {
   return () => { cancelAnimationFrame(raf); raf = 0; world.off = true; gl.dispose(); gl.forceContextLoss(); };
 }
 
-const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); mount(e.target).catch(err => { console.warn('3D is not available, showing the flat picture.', err.message); e.target.querySelector(':scope > canvas[tabindex]')?.remove(); e.target.classList.remove('live'); }); } }), { rootMargin: '300px' });
+const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); mount(e.target).catch(err => { console.warn('3D is not available, showing the flat picture.', err.message); e.target.querySelector(':scope > canvas[tabindex]')?.remove(); e.target.classList.remove('live'); e.target.dispatchEvent(new CustomEvent('failed')); }); } }), { rootMargin: '300px' });
 document.querySelectorAll('[data-3d]').forEach(b => near.observe(b));
 
 // Text drawn onto a small picture, for labels inside a model.

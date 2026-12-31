@@ -1,0 +1,26 @@
+# Once a day, writes down when each public project's code last changed, so the website can show it.
+name: Refresh dates
+on:
+  schedule:
+    - cron: '23 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the public projects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsS -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/users/${{ github.repository_owner }}/repos?per_page=100&type=owner" > /tmp/repos.json
+          jq -S '{repos: (map(select(.private == false and .fork == false)) | map({key: .name, value: {pushed: .pushed_at[0:10]}}) | from_entries | del(."Samuel-Adeniyi-Personal-Website"))}' /tmp/repos.json > js/live.json
+      - name: Save if anything changed
+        run: |
+          git diff --quiet js/live.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh project dates" js/live.json
+          git push
