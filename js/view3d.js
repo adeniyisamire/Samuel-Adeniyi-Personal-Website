@@ -1,7 +1,7 @@
 // 3D viewer shared by every model on the site. Put data-3d="name" on a box that holds a flat picture:
 // the picture stays if the browser can't draw 3D. Drag to turn, buttons or arrow keys work too.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js', robot: './scene-robot.js', pencap: './scene-prints.js', hexbox: './scene-prints.js', swim: './scene-prints.js', armbot: './scene-armbot.js', desk: './scene-desk.js' };
+const SCENES = { board: './scene-board.js', unit: './scene-acen.js', wiring: './scene-acen.js', reader: './scene-acen.js', tunnel: './scene-tunnel.js', carve: './scene-make.js', arm: './scene-make.js', orca: './scene-class.js', pen: './scene-class.js', elephant: './scene-class.js', calculator: './scene-class.js', robot: './scene-robot.js', pencap: './scene-prints.js', hexbox: './scene-prints.js', swim: './scene-prints.js', armbot: './scene-armbot.js', planet: './scene-planet.js' };
 
 // Returns a function that shuts the model down again, for places that swap models.
 export async function mount(box) {
@@ -23,7 +23,7 @@ export async function mount(box) {
   bar.innerHTML = '<span>Drag to turn</span><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button><button type="button">Reset</button>';
   box.append(canvas, bar); box.classList.add('live');
   const zoom = k => { s.d = Math.max(home.d * .45, Math.min(home.d * 1.7, s.d * k)); world.dirty = true; };
-  const turn = (x, y) => { s.spin = false; s.a += x; s.b = Math.max(s.min, Math.min(s.max, s.b + y)); world.dirty = true; };
+  const turn = (x, y) => { if (world.drag) { world.drag(x); return; } s.spin = false; s.a += x; s.b = Math.max(s.min, Math.min(s.max, s.b + y)); world.dirty = true; };
   const [zin, zout, reset] = bar.querySelectorAll('button');
   zin.onclick = () => zoom(.82); zout.onclick = () => zoom(1.22); reset.onclick = () => { Object.assign(s, home, { spin: !calm }); world.dirty = true; };
   canvas.addEventListener('keydown', e => { const k = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, .12], ArrowDown: [0, -.12] }[e.key]; if (k) turn(...k); else if (e.key === '+' || e.key === '=') zoom(.85); else if (e.key === '-') zoom(1.18); else return; e.preventDefault(); });
