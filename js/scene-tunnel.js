@@ -5,7 +5,7 @@ export async function tunnel(w) {
   const { T, scene, box, s, look } = w, rig = box.closest('[data-rig]').rig, m = (color, o) => new T.MeshStandardMaterial({ color, roughness: .6, ...o });
   try { await document.fonts.load('600 16px Inter'); } catch {}
   const L = 150, H = 50, D = 50, add = (geo, mat, x, y, z, to = scene) => { const q = new T.Mesh(geo, mat); q.position.set(x, y, z); to.add(q); return q; };
-  add(new T.BoxGeometry(L + 34, 2, D + 12), m('#14264f'), 6, -1, 0);
+  const base = add(new T.BoxGeometry(L + 34, 2, D + 12), m('#14264f'), 6, -1, 0), nets = [], signs = [];
   const glass = add(new T.BoxGeometry(L, H, D), new T.MeshBasicMaterial({ color: '#5b8def', transparent: true, opacity: .07, depthWrite: false, side: T.DoubleSide }), 14, H / 2, 0);
   const frame = new T.LineSegments(new T.EdgesGeometry(glass.geometry), new T.LineBasicMaterial({ color: '#5b8def' })); frame.position.copy(glass.position); scene.add(frame);
   // box fan, its lower half covered with screen
@@ -14,7 +14,7 @@ export async function tunnel(w) {
   for (let i = 0; i < 3; i++) { const a = new T.Group(); a.rotation.x = i * 2.094; const b = add(new T.SphereGeometry(1, 20, 14), m('#8fa9ff'), 0, 11.5, 0, a); b.scale.set(1, 11, 5.5); b.rotation.y = .6; fan.add(a); }
   const hub = add(new T.CylinderGeometry(3.4, 3.4, 5, 24), m('#fff'), 0, 0, 0, fan); hub.rotation.z = Math.PI / 2;
   const net = []; for (let z = -D / 2; z <= D / 2; z += 2) net.push(0, 0, z, 0, 23, z); for (let y = 0; y <= 23; y += 2) net.push(0, y, -D / 2, 0, y, D / 2);
-  [0, 2.5].forEach(o => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(net, 3)); const q = new T.LineSegments(g, new T.LineBasicMaterial({ color: '#c9d6ff', transparent: true, opacity: .55 })); q.position.x = -60 + o; scene.add(q); });
+  [0, 2.5].forEach(o => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(net, 3)); const q = new T.LineSegments(g, new T.LineBasicMaterial({ color: '#c9d6ff', transparent: true, opacity: .55 })); q.position.x = -60 + o; scene.add(q); nets.push(q.material); });
   // probes on a sliding rod
   const px = 48; add(new T.CylinderGeometry(1, 1, H, 16), m('#aeb9d6', { metalness: .5 }), px + 14, H / 2, 0);
   const gold = m('#ffd057', { metalness: .3 }), arm = new T.Group(); scene.add(arm);
@@ -36,7 +36,8 @@ export async function tunnel(w) {
     }
     air.attributes.position.needsUpdate = air.attributes.color.needsUpdate = true;
   }
-  [['Fast and smooth', 43, '#e4ecff'], ['Turbulent', 23, '#ffb95a'], ['Slow', 6, '#9db4ff']].forEach(([t, y, ink]) => { const q = new T.Sprite(new T.SpriteMaterial({ map: label(T, [[t, 4, 4.4, ink]], 38, 8, { px: 16 }), depthTest: false, transparent: true })); q.scale.set(38, 8, 1); q.position.set(108, y, 0); scene.add(q); });
+  [['Fast and smooth', 43, '#e4ecff', '#142f86'], ['Turbulent', 23, '#ffb95a', '#a34a00'], ['Slow', 6, '#9db4ff', '#4a63b8']].forEach(([t, y, ...ink]) => { const maps = ink.map(k => label(T, [[t, 4, 4.4, k]], 38, 8, { px: 16 })), q = new T.Sprite(new T.SpriteMaterial({ map: maps[0], depthTest: false, transparent: true })); q.scale.set(38, 8, 1); q.position.set(108, y, 0); scene.add(q); signs.push([q.material, maps]); });
+  w.skin(on => { slow.set(on ? '#8ea6ee' : '#3f63d8'); quick.set(on ? '#17379c' : '#e4ecff'); wild.set(on ? '#d9690a' : '#ffb95a'); base.material.color.set(on ? '#c3cde0' : '#14264f'); glass.material.opacity = on ? .1 : .07; frame.material.color.set(on ? '#3c62c4' : '#5b8def'); nets.forEach(q => q.color.set(on ? '#54688f' : '#c9d6ff')); signs.forEach(([q, m]) => { q.map = m[+on]; }); flow(0); });
   const LIGHT = { CRUISE: '#8fa3f7', CANDIDATE: '#ffb21a', RIDE: '#17d06a', EXIT: '#ff4a3d' };
   let y = -1, st = '';
   flow(.01); for (let i = 0; i < 60; i++) flow(.05);

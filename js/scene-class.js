@@ -26,6 +26,7 @@ export { egg, snail };
 export async function orca(w) {
   const { T, scene, s, look, calm } = w, ui = panel(w), { m, add, push, box, rod } = kit(T), root = new T.Group(); root.scale.setScalar(60); scene.add(root);
   const wood = m('#d9b88c', { roughness: .8 }), blue = m('#2747c9', { roughness: .4 }), pink = m('#d43a86', { roughness: .5 }), dark = m('#20242e'), wall = m('#8fb4e6', { transparent: true, opacity: .2, side: T.DoubleSide, depthWrite: false }), edge = new T.LineBasicMaterial({ color: '#7f9fdc', transparent: true, opacity: .8 });
+  w.skin(on => { edge.color.set(on ? '#3f64b8' : '#7f9fdc'); wall.color.set(on ? '#6f9be0' : '#8fb4e6'); });
   [[5, .25, 4, 0, .125, 0], [5, .25, 4, 0, 4.375, 0], [.25, 4, 4, -2.375, 2.25, 0], [.25, 4, 4, 2.375, 2.25, 0], [4.5, 4, .25, 0, 2.25, -1.875]].forEach(([a, b, c, x, y, z]) => { const g = box(a, b, c); add(root, g, wall, x, y, z); const l = new T.LineSegments(new T.EdgesGeometry(g), edge); l.position.set(x, y, z); root.add(l); });
   const Y = 2.27, axle = new T.Group(); axle.position.y = Y; root.add(axle); add(axle, rod(.125, 5.75), wood).rotation.z = Math.PI / 2;
   const hub = add(axle, rod(.32, .3), blue, 2.95, 0, 0); hub.rotation.z = Math.PI / 2; add(axle, box(.22, 1.35, .34), blue, 3.05, .55, 0); add(axle, rod(.16, .9), blue, 3.5, 1.1, 0).rotation.z = Math.PI / 2;

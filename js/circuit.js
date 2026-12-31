@@ -67,7 +67,7 @@
     const dt = Math.min(64, t - (last || t)) / 16.7; last = t;
     ctx.clearRect(0, 0, W, H);
     // static traces
-    ctx.lineWidth = 1; ctx.strokeStyle = light() ? 'rgba(31,79,208,.16)' : 'rgba(120,160,230,.13)';
+    ctx.lineWidth = 1; ctx.strokeStyle = light() ? 'rgba(31,79,208,.24)' : 'rgba(120,160,230,.13)';
     ctx.lineJoin = 'round';
     traces.forEach(pts => drawPath(pts, 0, 1));
     // nodes
@@ -83,7 +83,7 @@
       const tail = head - p.len;
       const pts = traces[p.tr];
       ctx.lineWidth = p.hot ? 2 : 1.6;
-      ctx.strokeStyle = light() ? '#2d63e0' : p.hot ? 'rgba(255,255,255,.7)' : '#5b8def';
+      ctx.strokeStyle = light() ? (p.hot ? '#1236a8' : '#2d63e0') : p.hot ? 'rgba(255,255,255,.7)' : '#5b8def';
       ctx.shadowColor = '#5b8def'; ctx.shadowBlur = 6;
       if (tail >= 0) drawPath(pts, tail, head);
       else { drawPath(pts, 0, head); drawPath(pts, tail + 1, 1); }

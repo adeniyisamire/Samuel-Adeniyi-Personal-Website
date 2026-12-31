@@ -14,6 +14,10 @@ export async function mount(box) {
   const sun = new T.DirectionalLight(0xffffff, 2.3); sun.position.set(-.5, 1, .8); scene.add(sun);
   const s = { a: .5, b: .6, d: 400, fit: 1, min: .08, max: 1.5, spin: !calm };
   const world = { T, scene, cam, box, calm, gl, sun, s, look, dirty: true, tick: null, pick: null, redraw() { world.dirty = true; } };
+  // colors that must change with the page's light or dark mode: called once now, and again on every switch
+  const isLight = () => document.documentElement.dataset.mode === 'light', skins = [];
+  world.skin = f => { skins.push(f); f(isLight()); };
+  new MutationObserver(() => { skins.forEach(f => f(isLight())); world.dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
   const make = (await import(SCENES[box.dataset['3d']]))[box.dataset['3d']];
   await make(world);
   const home = world.home = { a: s.a, b: s.b, d: s.d };

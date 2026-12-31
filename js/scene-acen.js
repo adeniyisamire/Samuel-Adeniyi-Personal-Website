@@ -30,7 +30,7 @@ export async function wiring(w) {
   const { T, scene, box, s, look, calm } = w, m = (color, o) => new T.MeshStandardMaterial({ color, roughness: .6, ...o });
   try { await document.fonts.load('600 16px Inter'); } catch {}
   const pt = (x, y) => [(x - 430) / 4, (y - 208) / 3.2];
-  const table = new T.Mesh(new T.BoxGeometry(232, 3, 128), m('#0d1a38')); table.position.y = -1.6; scene.add(table);
+  const table = new T.Mesh(new T.BoxGeometry(232, 3, 128), m('#0d1a38')); table.position.y = -1.6; scene.add(table); const pale = m('#e6ecff');
   const node = (id, x, y, bw, bd, h, color, t, sub, ink = '#fff', dim = '#b9c6e6') => {
     const g = new T.Group(), [px, pz] = pt(x, y), side = m(color); g.position.set(px, h / 2, pz);
     const top = new T.MeshStandardMaterial({ map: label(T, [[t, bd / 2 - 2.4, 5, ink], [sub, bd / 2 + 3.4, 3.3, dim, 500]], bw, bd, { px: 16, bg: color }), roughness: .6 });
@@ -41,7 +41,7 @@ export async function wiring(w) {
     esp: node('esp', 325, 208, 38, 25, 12, '#1c3fd7', 'ESP32', 'makes the calls', '#fff', '#dbe3ff'), battery: node('battery', 325, 335, 38, 21, 16, '#8a6414', 'Battery', '0.09 kWh, 12 V', '#fff', '#ffe9b8'),
     relays: node('relays', 550, 208, 34, 100, 11, '#2a3f73', 'Relays', 'pick the source'), homes: node('homes', 770, 80, 34, 21, 12, '#1f5a43', 'Homes', 'outlet', '#fff', '#c8ecd9'), library: node('library', 770, 208, 34, 21, 12, '#1f5a43', 'Library', 'outlet', '#fff', '#c8ecd9'), school: node('school', 770, 335, 34, 21, 12, '#1f5a43', 'School', 'outlet', '#fff', '#c8ecd9')
   };
-  const wire = (pts, color = '#e6ecff', r = .7) => { const v = pts.map(p => new T.Vector3(pt(...p)[0], 3, pt(...p)[1])), path = new T.CurvePath(); for (let i = 1; i < v.length; i++) path.add(new T.LineCurve3(v[i - 1], v[i])); v.forEach((a, i) => { if (!i) return; const b = v[i - 1], q = new T.Mesh(new T.CylinderGeometry(r, r, a.distanceTo(b), 10), m(color)); q.position.copy(a).add(b).multiplyScalar(.5); q.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), a.clone().sub(b).normalize()); scene.add(q); const j = new T.Mesh(new T.SphereGeometry(r, 10, 8), q.material); j.position.copy(a); scene.add(j); }); return path; };
+  const wire = (pts, color, r = .7) => { const v = pts.map(p => new T.Vector3(pt(...p)[0], 3, pt(...p)[1])), path = new T.CurvePath(); for (let i = 1; i < v.length; i++) path.add(new T.LineCurve3(v[i - 1], v[i])); v.forEach((a, i) => { if (!i) return; const b = v[i - 1], q = new T.Mesh(new T.CylinderGeometry(r, r, a.distanceTo(b), 10), color ? m(color) : pale); q.position.copy(a).add(b).multiplyScalar(.5); q.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), a.clone().sub(b).normalize()); scene.add(q); const j = new T.Mesh(new T.SphereGeometry(r, 10, 8), q.material); j.position.copy(a); scene.add(j); }); return path; };
   const W = { wall: wire([[170, 80], [480, 80]]), esp: wire([[170, 80], [325, 80], [325, 165]]), charge: wire([[170, 208], [210, 208], [210, 315], [250, 315]]), sun: wire([[170, 335], [250, 335]]), batt: wire([[400, 335], [480, 335]]), homes: wire([[620, 80], [700, 80]]), library: wire([[620, 208], [700, 208]]), school: wire([[620, 335], [700, 335]]), order: wire([[400, 208], [480, 208]], '#5b8def', .5) };
   [[325, 122], [210, 335], [440, 335], [660, 80], [660, 208], [660, 335]].forEach(p => { const g = new T.Group(), q = new T.Mesh(new T.CylinderGeometry(3, 3, 5, 24), m('#e8b84a', { metalness: .3 })); q.position.set(pt(...p)[0], 3, pt(...p)[1]); g.add(q); g.userData.id = 'meter'; scene.add(g); });
   const ball = new T.SphereGeometry(1.35, 12, 10), gold = new T.MeshBasicMaterial({ color: '#ffd057' }), blue = new T.MeshBasicMaterial({ color: '#9dbcff' }), beads = [];
@@ -57,6 +57,7 @@ export async function wiring(w) {
   btns.forEach(b => b.addEventListener('click', () => set(b.dataset.wire)));
   const place = dt => beads.forEach(b => { b.t = (b.t + dt * b.v) % 1; b.path.getPointAt(b.t, b.b.position); });
   place(0); set(mode);
+  w.skin(on => { table.material.color.set(on ? '#dfe5e8' : '#0d1a38'); pale.color.set(on ? '#66758f' : '#e6ecff'); });
   w.tick = dt => { if (calm) return false; place(dt); return true; };
   Object.assign(s, { a: -.12, b: 1, d: 262, fit: 1.72, sway: .2, min: .15 }); look.set(0, 0, 4);
 }
